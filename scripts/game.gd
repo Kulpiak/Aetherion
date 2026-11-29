@@ -46,6 +46,7 @@ const REGION_LANDMARK_ATLAS: Texture2D = preload("res://assets/aetherion_region_
 const REGION_CREATURE_ATLAS: Texture2D = preload("res://assets/aetherion_region_creatures.svg")
 const PLAYER_DIRECTION_ATLAS: Texture2D = preload("res://assets/aetherion_player_directions.svg")
 const RACE_ATTACK_ATLAS: Texture2D = preload("res://assets/aetherion_race_attack_glyphs.svg")
+const RACE_WEAPON_ATLAS: Texture2D = preload("res://assets/aetherion_race_weapons.svg")
 const CRYSTAL_SANCTUM_TEXTURE: Texture2D = preload("res://assets/aetherion_crystal_sanctum.svg")
 const CRYSTAL_GUARDIAN_TEXTURE: Texture2D = preload("res://assets/aetherion_crystal_guardian.svg")
 const GEODE_SHARD_TEXTURE: Texture2D = preload("res://assets/aetherion_geode_shard.svg")
@@ -2366,6 +2367,21 @@ func _draw_race_attack_glyph(center: Vector2, race_index: int, size: float, rota
  draw_texture_rect_region(RACE_ATTACK_ATLAS,Rect2(-64.0,-64.0,128.0,128.0),_race_attack_region(race_index),tint,false)
  draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
 
+func _race_weapon_region(race_index: int) -> Rect2:
+ var safe_index := clampi(race_index,0,4)
+ return Rect2(safe_index*128,0,128,128)
+
+func _draw_race_weapon(center: Vector2, race_index: int, attack_left: float, bob: float) -> void:
+ var progress := clampf(1.0-attack_left/0.24,0.0,1.0)
+ var direction := Vector2.RIGHT.rotated(attack_angle)
+ var swing := lerpf(-0.34,0.28,progress)
+ var weapon_center := center+direction*22.0+Vector2(0,-8.0+bob)
+ var weapon_size := 82.0+sin(progress*PI)*10.0
+ var weapon_tint := Color(1.0,1.0,1.0,0.94-progress*0.18)
+ draw_set_transform(weapon_center,attack_angle+PI*0.5+swing,Vector2.ONE*(weapon_size/128.0))
+ draw_texture_rect_region(RACE_WEAPON_ATLAS,Rect2(-64.0,-64.0,128.0,128.0),_race_weapon_region(race_index),weapon_tint,false)
+ draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
+
 func _awakening_primary_color(race_index: int) -> Color:
  return AWAKENING_PRIMARY_COLORS[clampi(race_index,0,AWAKENING_PRIMARY_COLORS.size()-1)]
 
@@ -2452,6 +2468,8 @@ func _draw_player() -> void:
  var sprite_texture: Texture2D = SPRITE_ATLAS
  var sprite_region := Rect2(race_index*128,frame*128,128,128)
  var sprite_scale := Vector2.ONE
+ if attack_anim > 0.0 and player_facing.y < -0.25:
+  _draw_race_weapon(p,race_index,attack_anim,bob)
  if absf(player_facing.y) >= absf(player_facing.x) and player_facing.y < 0.0:
   sprite_texture = PLAYER_DIRECTION_ATLAS
   sprite_region = Rect2(race_index*128,frame*128,128,128)
@@ -2463,6 +2481,8 @@ func _draw_player() -> void:
  draw_set_transform(p,0.0,sprite_scale)
  draw_texture_rect_region(sprite_texture,Rect2(-44,-52+bob,88,88),sprite_region,hero_tint,false)
  draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
+ if attack_anim > 0.0 and player_facing.y >= -0.25:
+  _draw_race_weapon(p,race_index,attack_anim,bob)
  if transform_burst > 0.0:
   var burst_progress := 1.0-transform_burst
   var burst_accent := _awakening_accent_color(race_index)

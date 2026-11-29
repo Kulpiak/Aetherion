@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="128" viewBox="0 0 640 128">
+<defs>
+ <linearGradient id="sunsteel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9d8"/><stop offset=".24" stop-color="#f6d77e"/><stop offset=".58" stop-color="#c88a3d"/><stop offset="1" stop-color="#68442f"/></linearGradient>
+ <linearGradient id="ember" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".28" stop-color="#ff9a54"/><stop offset=".68" stop-color="#c63d35"/><stop offset="1" stop-color="#5a2537"/></linearGradient>
+ <linearGradient id="frost" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".32" stop-color="#bff8ff"/><stop offset=".68" stop-color="#5bbdd9"/><stop offset="1" stop-color="#275b83"/></linearGradient>
+ <linearGradient id="verdant" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2ffd0"/><stop offset=".32" stop-color="#a8d875"/><stop offset=".7" stop-color="#4f9962"/><stop offset="1" stop-color="#245744"/></linearGradient>
+ <linearGradient id="lunar" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7efff"/><stop offset=".3" stop-color="#c5a9f3"/><stop offset=".68" stop-color="#7355a9"/><stop offset="1" stop-color="#282343"/></linearGradient>
+ <linearGradient id="grip" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#172033"/><stop offset=".5" stop-color="#526074"/><stop offset="1" stop-color="#111a2b"/></linearGradient>
+</defs>
+<!-- Terranie: sun-forged compass blade -->
+<g transform="translate(64 0)" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M64 7C54 24 47 43 48 61L55 79H73L80 61C81 43 74 24 64 7Z" fill="#e7b85b" opacity=".18" stroke="#fff0b8" stroke-width="5"/>
+ <path d="M64 8C56 25 51 44 52 62L58 77H70L76 62C77 44 72 25 64 8Z" fill="url(#sunsteel)" stroke="#65462f" stroke-width="3"/>
+ <path d="M64 17L64 70L70 61L67 31Z" fill="#fff6d2" opacity=".78"/>
+ <path d="M59 38L64 28L69 38L66 59L64 66L62 59Z" fill="#fff9df" opacity=".72"/>
+ <path d="M34 78Q64 70 94 78L88 88Q64 83 40 88Z" fill="#a96e38" stroke="#563c32" stroke-width="3"/>
+ <path d="M39 79Q64 74 89 79" fill="none" stroke="#fff0b8" stroke-width="2"/>
+ <path d="M59 85H69L71 108H57Z" fill="url(#grip)" stroke="#49352d" stroke-width="2.5"/>
+ <path d="M58 91L70 96M58 99L70 104" stroke="#e8bd68" stroke-width="2.4"/>
+ <path d="M64 105L74 113L64 121L54 113Z" fill="#e7bf69" stroke="#65462f" stroke-width="2.5"/>
+ <path d="M64 108L69 113L64 118L59 113Z" fill="#fff5c9"/>
+ <path d="M64 4L68 15L79 19L68 23L64 34L60 23L49 19L60 15Z" fill="#fff0b8" stroke="#9b6b3b" stroke-width="2"/>
+</g>
+<!-- Varkari: twin-fang ember glaive -->
+<g transform="translate(192 0)" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M60 47L68 47L72 112L56 112Z" fill="url(#grip)" stroke="#432a32" stroke-width="3"/>
+ <path d="M58 66L70 71M58 82L70 87M58 98L70 103" stroke="#f08b62" stroke-width="2.4"/>
+ <path d="M61 75C45 64 31 45 36 20C49 27 59 42 64 59C56 45 48 40 43 40C46 55 55 67 64 72Z" fill="url(#ember)" stroke="#592a38" stroke-width="3"/>
+ <path d="M67 75C83 64 97 45 92 20C79 27 69 42 64 59C72 45 80 40 85 40C82 55 73 67 64 72Z" fill="url(#ember)" stroke="#592a38" stroke-width="3"/>
+ <path d="M39 26C49 37 55 48 60 63M89 26C79 37 73 48 68 63" fill="none" stroke="#fff0bd" stroke-width="2.3"/>
+ <path d="M34 73Q64 63 94 73L89 82Q64 76 39 82Z" fill="#7d3540" stroke="#432a32" stroke-width="3"/>
+ <path d="M64 9L69 22L82 27L69 32L64 45L59 32L46 27L59 22Z" fill="#ffb16e" stroke="#7b2d3b" stroke-width="2.5"/>
+ <path d="M64 16L67 26L64 35L61 26Z" fill="#fff2c7"/>
+ <path d="M56 110L64 122L72 110" fill="none" stroke="#ff9c62" stroke-width="3"/>
+</g>
+<!-- Elarianie: prismatic frost spear -->
+<g transform="translate(320 0)" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M61 39L67 39L71 115L57 115Z" fill="url(#grip)" stroke="#244d6a" stroke-width="3"/>
+ <path d="M60 52L68 58M59 67L69 73M58 83L70 89M58 99L70 105" stroke="#83d8e9" stroke-width="2.1"/>
+ <path d="M64 5L84 34L73 65L64 77L55 65L44 34Z" fill="url(#frost)" stroke="#28617f" stroke-width="3"/>
+ <path d="M64 5L64 72L55 65L44 34Z" fill="#eaffff" opacity=".76"/>
+ <path d="M64 5L72 35L64 48L56 35Z" fill="#ffffff" opacity=".82"/>
+ <path d="M44 34L30 49L51 53L55 65Z M84 34L98 49L77 53L73 65Z" fill="url(#frost)" stroke="#28617f" stroke-width="2.5"/>
+ <path d="M64 17L64 64M51 37L61 49M77 37L67 49" stroke="#ffffff" stroke-width="2" opacity=".88"/>
+ <path d="M36 77Q64 69 92 77L86 85Q64 80 42 85Z" fill="#3c7f9a" stroke="#244d6a" stroke-width="2.8"/>
+ <path d="M64 75L70 81L64 88L58 81Z" fill="#eaffff" stroke="#4aa9c5" stroke-width="1.8"/>
+ <path d="M64 111L72 119L64 125L56 119Z" fill="#8de3f0" stroke="#28617f" stroke-width="2"/>
+</g>
+<!-- Sylvari: living leaf-vine glaive -->
+<g transform="translate(448 0)" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M60 52L68 52L71 115L57 115Z" fill="url(#grip)" stroke="#285541" stroke-width="3"/>
+ <path d="M58 66C71 73 55 80 69 87C55 95 70 102 58 109" fill="none" stroke="#79bd73" stroke-width="3.5"/>
+ <path d="M64 7C42 18 30 39 38 59C45 75 58 78 72 68C93 52 91 26 64 7Z" fill="url(#verdant)" stroke="#285541" stroke-width="3"/>
+ <path d="M64 12C63 33 60 54 64 74" fill="none" stroke="#f0ffd0" stroke-width="2.5"/>
+ <path d="M63 37C48 25 45 19 43 15M64 51C78 38 83 29 86 21M64 62C50 57 44 50 40 43" fill="none" stroke="#3d7d54" stroke-width="2"/>
+ <path d="M38 61C25 52 20 40 24 29C39 32 46 43 45 55Z M77 71C88 68 99 57 100 44C84 43 75 53 72 65Z" fill="#a9d879" stroke="#386b4d" stroke-width="2"/>
+ <path d="M35 78Q64 70 93 78L87 86Q64 81 41 86Z" fill="#547d4a" stroke="#285541" stroke-width="2.8"/>
+ <path d="M64 80L69 87L64 94L59 87Z" fill="#eaffc4" stroke="#4b8c5a" stroke-width="1.6"/>
+ <circle cx="64" cy="117" r="6" fill="#a8d875" stroke="#285541" stroke-width="2"/>
+</g>
+<!-- Noctari: crescent of the veiled moon -->
+<g transform="translate(576 0)" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M61 55L69 55L72 115L58 115Z" fill="url(#grip)" stroke="#29213f" stroke-width="3"/>
+ <path d="M59 69L70 75M59 84L70 90M58 99L71 105" stroke="#a88cdb" stroke-width="2.4"/>
+ <path d="M66 6C41 17 26 39 31 60C36 80 57 88 78 75C57 77 44 62 44 46C44 30 54 15 66 6Z" fill="url(#lunar)" stroke="#302544" stroke-width="3"/>
+ <path d="M65 12C49 29 43 45 49 61C54 74 66 79 79 74" fill="none" stroke="#f4eaff" stroke-width="2.5"/>
+ <path d="M35 59L24 72L42 70L52 82L50 64Z" fill="#8068b5" stroke="#302544" stroke-width="2.5"/>
+ <path d="M64 48L70 58L81 62L70 66L64 77L58 66L47 62L58 58Z" fill="#e5d7ff" stroke="#8068b5" stroke-width="2"/>
+ <path d="M37 81Q64 73 91 81L86 89Q64 84 42 89Z" fill="#574b76" stroke="#29213f" stroke-width="2.8"/>
+ <path d="M64 84L69 90L64 96L59 90Z" fill="#f3eaff" stroke="#8068b5" stroke-width="1.5"/>
+ <circle cx="64" cy="117" r="5.5" fill="#bba5ea" stroke="#302544" stroke-width="2"/>
+ <path d="M84 14L88 23L98 27L88 31L84 40L80 31L70 27L80 23Z" fill="#f4eaff" stroke="#8068b5" stroke-width="1.8"/>
+</g>
+</svg>

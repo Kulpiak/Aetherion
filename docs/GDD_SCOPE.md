@@ -40,3 +40,15 @@ Podstawowe cięcie korzysta z osobnego, oryginalnego atlasu SVG `assets/aetherio
 - **Noctari:** księżycowy sierp i gwiezdne iskry.
 
 Atlas jest renderowany przy celu ataku, obracany zgodnie z kierunkiem postaci i skalowany w czasie animacji uderzenia. Koszt, obrażenia, zasięg i czas odnowienia ataku pozostają bez zmian. Test regresji sprawdza pięć komórek atlasu, widoczną zawartość, unikalność palet i bezpieczne indeksowanie.
+
+
+## Broń rasowa — widoczna sygnatura ataku
+
+Podczas animacji ataku podstawowego postać pokazuje osobną, oryginalną broń dobraną do rasy z atlasu SVG `assets/aetherion_race_weapons.svg`:
+- **Terranie:** szerokie Słoneczne Ostrze z kompasowym pommel i złotym fullerem.
+- **Varkari:** podwójny Żarłoczny Glaive o dwóch płomiennych kłach.
+- **Elarianie:** pryzmatyczna włócznia z lodowym grotem.
+- **Sylvari:** żywy liściasty glaive opleciony pnączem.
+- **Noctari:** sierp Zasłoniętego Księżyca z gwiezdnym sygnetem.
+
+Broń jest rysowana w warstwie zależnej od kierunku postaci, aby przy ruchu ku górze pozostawała za sylwetką, a w pozostałych kierunkach była czytelna na pierwszym planie. Jej obrót i skala są powiązane z istniejącym 0,24-sekundowym oknem ataku. Etap nie zmienia statystyk, zasięgu, kosztu ani czasu odnowienia ataku. Test regresji sprawdza pięć komórek atlasu, widoczność i rozróżnialność palet.
