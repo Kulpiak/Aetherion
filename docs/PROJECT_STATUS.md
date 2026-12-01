@@ -128,3 +128,12 @@ Nie oznaczamy funkcji jako gotowych ani APK jako przetestowanego, dopóki nie pr
 - Ostrzeżenie i uderzenie otrzymały osobną zieloną oprawę wektorową, rozróżniającą tę technikę od czerwonego ataku Strażnika Rdzenia i lodowej Burzowej Nawałnicy.
 - Dodano `tests/test_rootwarden_combat.gd` i etap CI przed testami Sanktuarium Burzowego Kryształu.
 - Test obejmuje obecność bossa, parametry pola, blokadę celu, możliwość ucieczki, obrażenia po trafieniu, unik Szarżą i ochronę przez nietykalność.
+
+
+## Iteracja animacji bohatera — oddech, chód i uderzenie
+- Klatka chodu jest teraz wybierana z lokalnej fazy animacji, a nie z globalnego zegara; po zatrzymaniu faza płynnie wygasa i postać wraca do pozy stojącej.
+- W bezruchu postać otrzymuje subtelny, niezależny od ruchu oddech.
+- Atak podstawowy dodaje krótkie wychylenie sylwetki w kierunku celu, ograniczone pochylenie i delikatne ściśnięcie sylwetki; broń rasowa pozostaje zakotwiczona przy tej samej pozycji animowanej postaci.
+- Zmiana jest wizualna: nie zmienia obrażeń, zasięgu, kosztu Eterium, czasu odnowienia ani prędkości poruszania.
+- Dodano `tests/test_player_animation.gd` z kontrolami cyklu chodu, czterech kierunków wychylenia, granic animacji i bezpiecznego zerowego kierunku; test jest uruchamiany przed eksportem APK.
+- Build #148 (commit `79d79ce6`) zakończył wszystkie 23 kroki GitHub Actions sukcesem, w tym pełny zestaw testów i eksport Android debug APK. Artefakt: 29 099 669 bajtów. Test na fizycznym urządzeniu nadal nie został wykonany.
