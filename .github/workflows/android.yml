@@ -114,6 +114,13 @@ jobs:
           godot --headless --path . --script res://tests/test_race_weapon_art.gd 2>&1 | tee /tmp/godot-race-weapon-art-tests.log
           grep -q "AETHERION_RACE_WEAPON_ART_TESTS: PASS" /tmp/godot-race-weapon-art-tests.log
 
+      - name: Run player combat animation tests
+        shell: bash
+        run: |
+          set -o pipefail
+          godot --headless --path . --script res://tests/test_player_animation.gd 2>&1 | tee /tmp/godot-player-animation-tests.log
+          grep -q "AETHERION_PLAYER_ANIMATION_TESTS: PASS" /tmp/godot-player-animation-tests.log
+
       - name: Run Crystal Sanctum instance tests
         shell: bash
         run: |
