@@ -895,6 +895,8 @@ func _process(delta: float) -> void:
   player_facing = direction
   walk_phase += delta * 11.0
   player_pos += direction * (205.0 if transformed else 165.0) * delta
+ else:
+  walk_phase = move_toward(walk_phase,0.0,delta*7.0)
  var active_size := _active_world_size()
  player_pos.x = clampf(player_pos.x,24.0,active_size.x-24.0)
  player_pos.y = clampf(player_pos.y,24.0,active_size.y-24.0)
@@ -2452,6 +2454,24 @@ func _draw_race_awakening(center: Vector2, race_index: int, aura_time: float, au
     draw_circle(mote,2.2,accent)
  draw_circle(center,29.0,Color(primary.r,primary.g,primary.b,0.10*aura_pulse))
 
+func _player_walk_frame(moving: bool, phase: float) -> int:
+ if not moving:
+  return 0
+ return int(floor(fposmod(maxf(phase,0.0)*0.55,2.0)))
+
+func _player_attack_offset(progress: float, facing: Vector2) -> Vector2:
+ if facing.length_squared() <= 0.0001:
+  return Vector2.ZERO
+ var pulse := sin(clampf(progress,0.0,1.0)*PI)
+ return facing.normalized()*(7.5*pulse)
+
+func _player_attack_tilt(progress: float, facing: Vector2) -> float:
+ if facing.length_squared() <= 0.0001:
+  return 0.0
+ var pulse := sin(clampf(progress,0.0,1.0)*PI)
+ var normalized_facing := facing.normalized()
+ return clampf(normalized_facing.x*0.075-normalized_facing.y*0.035,-0.075,0.075)*pulse
+
 func _draw_player() -> void:
  var moving: bool = bool(held["left"]) or bool(held["right"]) or bool(held["up"]) or bool(held["down"]) or Input.is_action_pressed("ui_left") or Input.is_action_pressed("ui_right") or Input.is_action_pressed("ui_up") or Input.is_action_pressed("ui_down")
  var bob := sin(walk_phase)*2.0 if moving else 0.0
@@ -2459,17 +2479,22 @@ func _draw_player() -> void:
  var race_index := maxi(0,RACES.keys().find(race))
  draw_ellipse_shadow(p+Vector2(0,15),25,9)
  var glyph_time := float(Time.get_ticks_msec()) / 1000.0
+ var attack_progress := clampf(1.0-attack_anim/0.24,0.0,1.0) if attack_anim > 0.0 else 0.0
+ var attack_pulse := sin(attack_progress*PI) if attack_anim > 0.0 else 0.0
+ var idle_breath := sin(glyph_time*2.4)*0.9 if not moving else 0.0
+ var body_position := p+_player_attack_offset(attack_progress,player_facing)+Vector2(0,idle_breath)
+ var body_rotation := _player_attack_tilt(attack_progress,player_facing)
  if transformed:
   var awakening_color := _awakening_primary_color(race_index)
   _draw_race_crest(p+Vector2(0,5),race_index,116.0,glyph_time*0.48,Color(awakening_color.r,awakening_color.g,awakening_color.b,0.22))
- var frame := 1 if moving and int(Time.get_ticks_msec()/145)%2 == 0 else 0
+ var frame := _player_walk_frame(moving,walk_phase)
  var invuln_flash := player_invuln > 0.0 and int(Time.get_ticks_msec()/90)%2 == 0
  var hero_tint := Color(1.0,0.55,0.48,1.0) if player_hit_flash > 0.0 else (Color(0.55,0.9,1.0,0.58) if invuln_flash else Color.WHITE)
  var sprite_texture: Texture2D = SPRITE_ATLAS
  var sprite_region := Rect2(race_index*128,frame*128,128,128)
- var sprite_scale := Vector2.ONE
+ var sprite_scale := Vector2(1.0+attack_pulse*0.035,1.0-attack_pulse*0.025)
  if attack_anim > 0.0 and player_facing.y < -0.25:
-  _draw_race_weapon(p,race_index,attack_anim,bob)
+  _draw_race_weapon(body_position,race_index,attack_anim,bob)
  if absf(player_facing.y) >= absf(player_facing.x) and player_facing.y < 0.0:
   sprite_texture = PLAYER_DIRECTION_ATLAS
   sprite_region = Rect2(race_index*128,frame*128,128,128)
@@ -2477,12 +2502,12 @@ func _draw_player() -> void:
   sprite_texture = PLAYER_DIRECTION_ATLAS
   sprite_region = Rect2(race_index*128,(2+frame)*128,128,128)
   if player_facing.x < 0.0:
-   sprite_scale.x = -1.0
- draw_set_transform(p,0.0,sprite_scale)
+   sprite_scale.x *= -1.0
+ draw_set_transform(body_position,body_rotation,sprite_scale)
  draw_texture_rect_region(sprite_texture,Rect2(-44,-52+bob,88,88),sprite_region,hero_tint,false)
  draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
  if attack_anim > 0.0 and player_facing.y >= -0.25:
-  _draw_race_weapon(p,race_index,attack_anim,bob)
+  _draw_race_weapon(body_position,race_index,attack_anim,bob)
  if transform_burst > 0.0:
   var burst_progress := 1.0-transform_burst
   var burst_accent := _awakening_accent_color(race_index)
