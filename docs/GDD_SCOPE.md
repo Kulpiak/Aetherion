@@ -52,3 +52,11 @@ Podczas animacji ataku podstawowego postać pokazuje osobną, oryginalną broń 
 - **Noctari:** sierp Zasłoniętego Księżyca z gwiezdnym sygnetem.
 
 Broń jest rysowana w warstwie zależnej od kierunku postaci, aby przy ruchu ku górze pozostawała za sylwetką, a w pozostałych kierunkach była czytelna na pierwszym planie. Jej obrót i skala są powiązane z istniejącym 0,24-sekundowym oknem ataku. Etap nie zmienia statystyk, zasięgu, kosztu ani czasu odnowienia ataku. Test regresji sprawdza pięć komórek atlasu, widoczność i rozróżnialność palet.
+
+
+## Licznik zadań i statystyka łowów — zapis v8
+- Łączna liczba pokonanych przeciwników (kills) jest statystyką postaci i nie jest zerowana przy rozpoczęciu zadania.
+- Pierwsze zadanie łowieckie korzysta z osobnego licznika (quest_kills), ograniczonego do celu 5/5; po ukończeniu nie rośnie dalej.
+- Zapis v8 utrwala oba liczniki niezależnie.
+- Migracja zapisów v1–v7 odtwarza postęp aktywnego pierwszego zadania ze starego pola kills, jeśli zapis nie zawiera jeszcze quest_kills; pozostałe etapy zaczynają z licznikiem celu 0.
+- Test regresji sprawdza rozpoczęcie zadania bez utraty statystyki, ukończenie celu, HUD, migrację v7 oraz zapis/odczyt v8.
