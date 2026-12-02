@@ -166,6 +166,7 @@ var skill_cd := 0.0
 var skill_anim := 0.0
 var quest := 0
 var kills := 0
+var quest_kills := 0
 var current_region := ""
 var discovered_regions: Array[String] = []
 var inventory := {"Mikstura HP":3,"Odłamek Eterium":0,"Skóra bestii":0}
@@ -849,6 +850,9 @@ func _start_game(selected_race: String) -> void:
  atk = stats["atk"]
  defense = stats["def"]
  started = true
+ quest = 0
+ kills = 0
+ quest_kills = 0
  discovered_regions.clear()
  current_region = ""
  _update_region(false)
@@ -1326,6 +1330,8 @@ func _kill_enemy(index: int) -> void:
  _grant_xp(xp_reward)
  gold += gold_reward
  kills += 1
+ if quest == 1:
+  quest_kills = mini(quest_kills + 1,5)
  if rng.randf() < 0.35:
   loot_drops.append({"item":"Skóra bestii","pos":enemy["pos"]+Vector2(rng.randf_range(-16,16),rng.randf_range(-16,16)),"life":60.0})
  if rng.randf() < 0.2:
@@ -1355,7 +1361,7 @@ func _kill_enemy(index: int) -> void:
   _say("Pokonano %s! +%d XP, +%d złota." % [enemy["name"],xp_reward,gold_reward])
  if quest == 5 and bool(enemy.get("is_boss",false)) and not is_crypt_boss and not is_verdant_boss and not bool(enemy.get("is_frost_boss",false)):
   quest = 6
- if quest == 1 and kills >= 5:
+ if quest == 1 and quest_kills >= 5:
   quest = 2
   gold += 35
   _grant_xp(50)
@@ -1383,7 +1389,7 @@ func _quest_interact() -> void:
   return
  if quest == 0:
   quest = 1
-  kills = 0
+  quest_kills = 0
   _say("Kronikarz: pokonaj 5 stworzeń nękających okolicę.")
  elif quest == 2:
   quest = 3
@@ -1672,7 +1678,7 @@ func _save_game(silent: bool=false) -> void:
  var saved_verdant_pos: Vector2 = player_pos if in_verdant_sanctum else verdant_player_pos
  var saved_frost_pos: Vector2 = player_pos if in_frost_sanctum else frost_player_pos
  var data := {
-  "save_version":7,
+  "save_version":8,
   "race":race,
   "pos":[player_pos.x,player_pos.y],
   "overworld_pos":[saved_overworld_pos.x,saved_overworld_pos.y],
@@ -1696,6 +1702,7 @@ func _save_game(silent: bool=false) -> void:
   "defense":defense,
   "quest":quest,
   "kills":kills,
+  "quest_kills":quest_kills,
   "inventory":inventory,
   "equipment":equipment,
   "owned_gear":owned_gear,
@@ -1733,7 +1740,7 @@ func _load_game() -> void:
   _say("Uszkodzony zapis.")
   return
  var save_version := int(data.get("save_version",1))
- if save_version < 1 or save_version > 7:
+ if save_version < 1 or save_version > 8:
   _say("Zapis pochodzi z nieobsługiwanej wersji gry.")
   return
  _spawn_enemies()
@@ -1745,6 +1752,7 @@ func _load_game() -> void:
  gold = clampi(int(data.get("gold",0)),0,999999999)
  kills = clampi(int(data.get("kills",0)),0,999999999)
  quest = clampi(int(data.get("quest",0)),0,6)
+ quest_kills = clampi(int(data.get("quest_kills",kills if quest == 1 else 0)),0,5)
  in_crystal_sanctum = bool(data.get("in_crystal_sanctum",false))
  in_verdant_sanctum = bool(data.get("in_verdant_sanctum",false)) and not in_crystal_sanctum
  in_frost_sanctum = bool(data.get("in_frost_sanctum",false)) and not in_crystal_sanctum and not in_verdant_sanctum
@@ -1896,7 +1904,7 @@ func _update_hud() -> void:
  if is_instance_valid(ether_bar):
   ether_bar.max_value = max_ether
   ether_bar.value = ether
- var objectives := ["ZADANIE: porozmawiaj z Kronikarzem.","ZADANIE: pokonaj 5 stworzeń (%d/5)." % mini(kills,5),"ZADANIE: wróć do Kronikarza po nagrodę.","ZADANIE: dotrzyj do wschodnich ruin i zbadaj ich centrum.","ROZDZIAŁ I: zbadaj tajemnicę Strażnika Rdzenia.","ZADANIE: pokonaj Strażnika Rdzenia.","ROZDZIAŁ I UKOŃCZONY — Aetherion jest bezpieczne."]
+ var objectives := ["ZADANIE: porozmawiaj z Kronikarzem.","ZADANIE: pokonaj 5 stworzeń (%d/5)." % mini(quest_kills,5),"ZADANIE: wróć do Kronikarza po nagrodę.","ZADANIE: dotrzyj do wschodnich ruin i zbadaj ich centrum.","ROZDZIAŁ I: zbadaj tajemnicę Strażnika Rdzenia.","ZADANIE: pokonaj Strażnika Rdzenia.","ROZDZIAŁ I UKOŃCZONY — Aetherion jest bezpieczne."]
  quest_label.text = objectives[clampi(quest,0,6)]
  _refresh_action_buttons()
 
