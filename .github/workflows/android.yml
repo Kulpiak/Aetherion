@@ -93,6 +93,12 @@ jobs:
           godot --headless --path . --script res://tests/test_enemy_save.gd 2>&1 | tee /tmp/godot-save-tests.log
           grep -q "AETHERION_SAVE_TESTS: PASS" /tmp/godot-save-tests.log
 
+      - name: Run quest progression and save migration tests
+        shell: bash
+        run: |
+          set -o pipefail
+          godot --headless --path . --script res://tests/test_quest_progress.gd 2>&1 | tee /tmp/godot-quest-tests.log
+          grep -q "AETHERION_QUEST_PROGRESS_TESTS: PASS" /tmp/godot-quest-tests.log
       - name: Run race Core Awakening tests
         shell: bash
         run: |
