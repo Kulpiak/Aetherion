@@ -59,4 +59,5 @@ Broń jest rysowana w warstwie zależnej od kierunku postaci, aby przy ruchu ku 
 - Pierwsze zadanie łowieckie korzysta z osobnego licznika (quest_kills), ograniczonego do celu 5/5; po ukończeniu nie rośnie dalej.
 - Zapis v8 utrwala oba liczniki niezależnie.
 - Migracja zapisów v1–v7 odtwarza postęp aktywnego pierwszego zadania ze starego pola kills, jeśli zapis nie zawiera jeszcze quest_kills; pozostałe etapy zaczynają z licznikiem celu 0.
+- Starsze zapisy nie przechowywały oddzielnej historii łowów sprzed zadania; ich pole kills jest jedyną dostępną wartością bazową, więc wcześniejszej łącznej liczby pokonań nie da się odtworzyć wstecz.
 - Test regresji sprawdza rozpoczęcie zadania bez utraty statystyki, ukończenie celu, HUD, migrację v7 oraz zapis/odczyt v8.
