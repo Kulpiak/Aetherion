@@ -630,6 +630,7 @@ func _build_ui() -> void:
  _button(right,"SKILLE",func(): _show_panel("Umiejętności"))
  _button(right,"RZEMIOSŁO",func(): _show_panel("Rzemiosło"))
  _button(right,"MAPA",func(): _show_panel("Mapa"))
+ _button(right,"DZIENNIK",func(): _show_panel("Dziennik"))
  _button(right,"LOKACJA",_location_interact)
  _button(right,"KODEKS",func(): _show_panel("Kodeks"))
  _button(right,"ZADANIE",_quest_interact)
@@ -1435,8 +1436,8 @@ func _draw_npc() -> void:
 
 func _show_panel(panel_name: String) -> void:
  if not started: return
- panel.custom_minimum_size = Vector2(520, 380) if panel_name == "Ekwipunek" else (Vector2(660, 520) if panel_name == "Mapa" else (Vector2(620, 470) if panel_name == "Kodeks" else Vector2(440, 320)))
- panel.position = Vector2(-260, -190) if panel_name == "Ekwipunek" else (Vector2(-330, -260) if panel_name == "Mapa" else (Vector2(-310, -235) if panel_name == "Kodeks" else Vector2(-220, -160)))
+ panel.custom_minimum_size = Vector2(520, 380) if panel_name == "Ekwipunek" else (Vector2(660, 520) if panel_name == "Mapa" else (Vector2(620, 470) if panel_name == "Kodeks" else (Vector2(560, 420) if panel_name == "Dziennik" else Vector2(440, 320))))
+ panel.position = Vector2(-260, -190) if panel_name == "Ekwipunek" else (Vector2(-330, -260) if panel_name == "Mapa" else (Vector2(-310, -235) if panel_name == "Kodeks" else (Vector2(-280, -210) if panel_name == "Dziennik" else Vector2(-220, -160))))
  _clear_panel()
  panel.show()
  var box := VBoxContainer.new()
@@ -1451,6 +1452,17 @@ func _show_panel(panel_name: String) -> void:
  title.add_theme_color_override("font_color", Color("#f1d99f"))
  header.add_child(title)
  _button(header, "X", func(): panel.hide(), 38, 34)
+ if panel_name == "Dziennik":
+  var chapter_state := "ROZDZIAŁ I — UKOŃCZONY" if quest >= 6 else "ROZDZIAŁ I — W TOKU"
+  var objective_title := "Porozmawiaj z Kronikarzem" if quest == 0 else ("Pokonaj pięć stworzeń" if quest == 1 else ("Wróć do Kronikarza" if quest == 2 else ("Zbadaj Wschodnie Ruiny" if quest == 3 else ("Przygotuj się na Strażnika Rdzenia" if quest == 4 else ("Pokonaj Strażnika Rdzenia" if quest == 5 else "Aetherion jest bezpieczne"))))
+  var progress_text := "%d/5 stworzeń" % mini(quest_kills, 5) if quest == 1 else ("Postęp: ukończono" if quest >= 2 else "Postęp: oczekuje na przyjęcie")
+  var journal := Label.new()
+  journal.name = "QuestJournalContent"
+  journal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+  journal.size_flags_vertical = Control.SIZE_EXPAND_FILL
+  journal.text = "%s\\n\\nAKTUALNE ZADANIE\\n%s\\n%s\\n\\nNAGRODY ROZDZIAŁU\\nPolowanie: 35 złota i 50 XP\\nBadanie ruin: 75 złota i 100 XP\\nStrażnik Rdzenia: 250 złota i 300 XP\\n\\nUKOŃCZONE\\n%s" % [chapter_state, objective_title, progress_text, "• Polowanie przy Kamiennym Kręgu" if quest >= 2 else "• Brak ukończonych celów"]
+  box.add_child(journal)
+  return
  if panel_name == "Mapa":
   var map_view := TextureRect.new()
   map_view.texture = CRYSTAL_SANCTUM_TEXTURE if in_crystal_sanctum else (VERDANT_SANCTUM_TEXTURE if in_verdant_sanctum else (FROST_SANCTUM_TEXTURE if in_frost_sanctum else WORLD_TEXTURE))
