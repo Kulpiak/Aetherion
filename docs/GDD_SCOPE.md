@@ -61,3 +61,11 @@ Broń jest rysowana w warstwie zależnej od kierunku postaci, aby przy ruchu ku 
 - Migracja zapisów v1–v7 odtwarza postęp aktywnego pierwszego zadania ze starego pola kills, jeśli zapis nie zawiera jeszcze quest_kills; pozostałe etapy zaczynają z licznikiem celu 0.
 - Starsze zapisy nie przechowywały oddzielnej historii łowów sprzed zadania; ich pole kills jest jedyną dostępną wartością bazową, więc wcześniejszej łącznej liczby pokonań nie da się odtworzyć wstecz.
 - Test regresji sprawdza rozpoczęcie zadania bez utraty statystyki, ukończenie celu, HUD, migrację v7 oraz zapis/odczyt v8.
+
+
+## Dziennik zadań — rozdział I
+- Przycisk DZIENNIK otwiera osobny panel dostępny podczas gry.
+- Panel pokazuje aktualny etap rozdziału I, nazwę celu i właściwy postęp polowania 0–5.
+- Po zmianie etapu opis automatycznie odzwierciedla powrót do Kronikarza, badanie Wschodnich Ruin, walkę ze Strażnikiem Rdzenia lub ukończenie rozdziału.
+- Dziennik prezentuje nagrody przypisane do trzech głównych etapów; nie przyznaje ich ponownie i nie zastępuje istniejącej logiki questów.
+- Test regresji sprawdza widok dla etapów 0, 1, 2, 3, 5 i 6.
