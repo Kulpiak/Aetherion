@@ -99,6 +99,13 @@ jobs:
           set -o pipefail
           godot --headless --path . --script res://tests/test_quest_progress.gd 2>&1 | tee /tmp/godot-quest-tests.log
           grep -q "AETHERION_QUEST_PROGRESS_TESTS: PASS" /tmp/godot-quest-tests.log
+      - name: Run quest journal tests
+        shell: bash
+        run: |
+          set -o pipefail
+          godot --headless --path . --script res://tests/test_quest_journal.gd 2>&1 | tee /tmp/godot-quest-journal-tests.log
+          grep -q "AETHERION_QUEST_JOURNAL_TESTS: PASS" /tmp/godot-quest-journal-tests.log
+
       - name: Run race Core Awakening tests
         shell: bash
         run: |
