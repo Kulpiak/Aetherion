@@ -1460,7 +1460,7 @@ func _show_panel(panel_name: String) -> void:
   journal.name = "QuestJournalContent"
   journal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
   journal.size_flags_vertical = Control.SIZE_EXPAND_FILL
-  journal.text = "%s\\n\\nAKTUALNE ZADANIE\\n%s\\n%s\\n\\nNAGRODY ROZDZIAŁU\\nPolowanie: 35 złota i 50 XP\\nBadanie ruin: 75 złota i 100 XP\\nStrażnik Rdzenia: 250 złota i 300 XP\\n\\nUKOŃCZONE\\n%s" % [chapter_state, objective_title, progress_text, "• Polowanie przy Kamiennym Kręgu" if quest >= 2 else "• Brak ukończonych celów"]
+  journal.text = "%s\n\nAKTUALNE ZADANIE\n%s\n%s\n\nNAGRODY ROZDZIAŁU\nPolowanie: 35 złota i 50 XP\nBadanie ruin: 75 złota i 100 XP\nStrażnik Rdzenia: 250 złota i 300 XP\n\nUKOŃCZONE\n%s" % [chapter_state, objective_title, progress_text, "• Polowanie przy Kamiennym Kręgu" if quest >= 2 else "• Brak ukończonych celów"]
   box.add_child(journal)
   return
  if panel_name == "Mapa":
