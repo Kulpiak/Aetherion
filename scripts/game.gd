@@ -1454,8 +1454,25 @@ func _show_panel(panel_name: String) -> void:
  _button(header, "X", func(): panel.hide(), 38, 34)
  if panel_name == "Dziennik":
   var chapter_state := "ROZDZIAŁ I — UKOŃCZONY" if quest >= 6 else "ROZDZIAŁ I — W TOKU"
-  var objective_title := "Porozmawiaj z Kronikarzem" if quest == 0 else ("Pokonaj pięć stworzeń" if quest == 1 else ("Wróć do Kronikarza" if quest == 2 else ("Zbadaj Wschodnie Ruiny" if quest == 3 else ("Przygotuj się na Strażnika Rdzenia" if quest == 4 else ("Pokonaj Strażnika Rdzenia" if quest == 5 else "Aetherion jest bezpieczne"))))
-  var progress_text := "%d/5 stworzeń" % mini(quest_kills, 5) if quest == 1 else ("Postęp: ukończono" if quest >= 2 else "Postęp: oczekuje na przyjęcie")
+  var objective_title := "Aetherion jest bezpieczne"
+  match quest:
+   0:
+    objective_title = "Porozmawiaj z Kronikarzem"
+   1:
+    objective_title = "Pokonaj pięć stworzeń"
+   2:
+    objective_title = "Wróć do Kronikarza"
+   3:
+    objective_title = "Zbadaj Wschodnie Ruiny"
+   4:
+    objective_title = "Przygotuj się na Strażnika Rdzenia"
+   5:
+    objective_title = "Pokonaj Strażnika Rdzenia"
+  var progress_text := "Postęp: oczekuje na przyjęcie"
+  if quest == 1:
+   progress_text = "%d/5 stworzeń" % mini(quest_kills, 5)
+  elif quest >= 2:
+   progress_text = "Postęp: ukończono"
   var journal := Label.new()
   journal.name = "QuestJournalContent"
   journal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
