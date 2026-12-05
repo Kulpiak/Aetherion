@@ -44,16 +44,16 @@ func _run_tests() -> void:
  var saved_data = JSON.parse_string(saved_file.get_as_text()) if saved_file != null else {}
  if saved_file != null:
   saved_file.close()
- _check(typeof(saved_data) == TYPE_DICTIONARY and int(saved_data.get("save_version",0)) == 7, "new saves are written with schema v7")
+ _check(typeof(saved_data) == TYPE_DICTIONARY and int(saved_data.get("save_version",0)) == 8, "new saves are written with schema v8")
  guardian["hp"] = 1.0
  game.enemies[guardian_index] = guardian
  game._load_game()
 
  _check(game.in_frost_sanctum, "save restores the active frost instance")
  guardian_index = _enemy_index_by_id(game,"frost_guardian")
- _check(guardian_index >= 0 and is_equal_approx(float(game.enemies[guardian_index].get("hp",0.0)),413.0), "v7 restores the Storm Warden health")
- _check(game.player_pos.is_equal_approx(Vector2(720,610)), "v7 restores the player position inside the sanctum")
- _check(game.loot_drops.size() == 1 and str(game.loot_drops[0].get("item","")) == "Odłamek Eterium", "v7 restores sanctum loot drops")
+ _check(guardian_index >= 0 and is_equal_approx(float(game.enemies[guardian_index].get("hp",0.0)),413.0), "v8 restores the Storm Warden health")
+ _check(game.player_pos.is_equal_approx(Vector2(720,610)), "v8 restores the player position inside the sanctum")
+ _check(game.loot_drops.size() == 1 and str(game.loot_drops[0].get("item","")) == "Odłamek Eterium", "v8 restores sanctum loot drops")
  _check(is_equal_approx(float(game.overworld_enemies[0].get("hp",0.0)),29.0), "overworld enemy state remains isolated while inside")
  _check(game.overworld_player_pos.is_equal_approx(overworld_return), "overworld return position is preserved")
 
