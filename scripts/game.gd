@@ -734,6 +734,7 @@ func _move_button(parent: Node, label_text: String, direction: String) -> void:
 
 func _clear_panel() -> void:
  for child in panel.get_children():
+  panel.remove_child(child)
   child.queue_free()
 
 func _show_race_select() -> void:
