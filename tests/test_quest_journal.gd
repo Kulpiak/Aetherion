@@ -38,6 +38,7 @@ func _run_tests() -> void:
 
 func _check_journal(game, expected_title: String, expected_detail: String, label: String) -> void:
  game._show_panel("Dziennik")
+ await process_frame
  var journal := game.panel.find_child("QuestJournalContent", true, false) as Label
  _check(journal != null, label + " creates journal content")
  if journal != null:
