@@ -13,7 +13,7 @@ func _run_tests() -> void:
 	await process_frame
 
 	_test_legacy_v3_migration(game)
-	_test_v6_enemy_round_trip(game)
+	_test_v8_enemy_round_trip(game)
 
 	game.queue_free()
 	await process_frame
@@ -62,7 +62,7 @@ func _test_legacy_v3_migration(game) -> void:
 			all_default_enemies_alive = false
 	_check(all_default_enemies_alive, "v3 save without enemy_states safely uses default encounters")
 
-func _test_v6_enemy_round_trip(game) -> void:
+func _test_v8_enemy_round_trip(game) -> void:
 	var first: Dictionary = game.enemies[0]
 	first["hp"] = 21.5
 	first["pos"] = Vector2(720.0, 680.0)
@@ -76,6 +76,9 @@ func _test_v6_enemy_round_trip(game) -> void:
 	second["respawn"] = 7.25
 	game.enemies[1] = second
 
+	game.kills = 17
+	game.quest = 1
+	game.quest_kills = 4
 	game.boss_spawned = true
 	game.boss_defeated = false
 	game.enemies.append({
@@ -94,6 +97,11 @@ func _test_v6_enemy_round_trip(game) -> void:
 		"is_boss": true
 	})
 	game._save_game(true)
+	var saved_file := FileAccess.open("user://aetherion_save.json", FileAccess.READ)
+	var saved_data: Dictionary = JSON.parse_string(saved_file.get_as_text())
+	saved_file.close()
+	_check(int(saved_data.get("save_version", 0)) == 8, "current save writes schema version 8")
+	_check(int(saved_data.get("kills", -1)) == 17 and int(saved_data.get("quest_kills", -1)) == 4, "v8 stores lifetime and quest kill counters independently")
 
 	first["hp"] = 1.0
 	first["pos"] = Vector2(100.0, 100.0)
@@ -107,18 +115,19 @@ func _test_v6_enemy_round_trip(game) -> void:
 
 	var restored_first: Dictionary = _enemy_by_id(game, "regional_00")
 	var restored_second: Dictionary = _enemy_by_id(game, "regional_01")
-	_check(is_equal_approx(float(restored_first.get("hp", 0.0)), 21.5), "v6 restores remaining enemy HP")
-	_check(restored_first.get("pos", Vector2.ZERO).is_equal_approx(Vector2(720.0, 680.0)), "v6 restores enemy position by stable spawn ID")
-	_check(not bool(restored_second.get("alive", true)), "v6 restores defeated enemy state")
-	_check(is_equal_approx(float(restored_second.get("respawn", 0.0)), 7.25), "v6 restores remaining respawn time")
+	_check(is_equal_approx(float(restored_first.get("hp", 0.0)), 21.5), "v8 restores remaining enemy HP")
+	_check(restored_first.get("pos", Vector2.ZERO).is_equal_approx(Vector2(720.0, 680.0)), "v8 restores enemy position by stable spawn ID")
+	_check(not bool(restored_second.get("alive", true)), "v8 restores defeated enemy state")
+	_check(is_equal_approx(float(restored_second.get("respawn", 0.0)), 7.25), "v8 restores remaining respawn time")
 	var boss_count := 0
 	var restored_boss_hp := 0.0
 	for enemy in game.enemies:
 		if bool(enemy.get("is_boss", false)):
 			boss_count += 1
 			restored_boss_hp = float(enemy.get("hp", 0.0))
-	_check(boss_count == 1, "v6 restores exactly one active boss")
-	_check(is_equal_approx(restored_boss_hp, 312.0), "v6 preserves boss HP separately from regional enemies")
+	_check(boss_count == 1, "v8 restores exactly one active boss")
+	_check(is_equal_approx(restored_boss_hp, 312.0), "v8 preserves boss HP separately from regional enemies")
+	_check(game.kills == 17 and game.quest_kills == 4, "v8 restores lifetime and quest kill counters independently")
 
 func _enemy_by_id(game, spawn_id: String) -> Dictionary:
 	for enemy in game.enemies:
