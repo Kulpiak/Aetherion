@@ -211,6 +211,7 @@ var in_crystal_sanctum := false
 var in_verdant_sanctum := false
 var in_frost_sanctum := false
 var overworld_player_pos := START_POS
+var crypt_player_pos := CRYPT_START
 var verdant_player_pos := VERDANT_START
 var frost_player_pos := FROST_START
 var overworld_enemies: Array[Dictionary] = []
@@ -459,7 +460,7 @@ func _enter_crystal_sanctum() -> void:
  enemies = crypt_enemies
  loot_drops = crypt_loot_drops
  in_crystal_sanctum = true
- player_pos = CRYPT_START
+ player_pos = crypt_player_pos
  held = {"left":false,"right":false,"up":false,"down":false}
  current_region = ""
  _apply_camera_bounds()
@@ -475,6 +476,7 @@ func _leave_crystal_sanctum() -> void:
   return
  crypt_enemies = enemies
  crypt_loot_drops = loot_drops
+ crypt_player_pos = player_pos
  enemies = overworld_enemies
  loot_drops = overworld_loot_drops
  in_crystal_sanctum = false
@@ -839,6 +841,7 @@ func _start_game(selected_race: String) -> void:
  frost_guardian_defeated = false
  frost_relic_claimed = false
  overworld_player_pos = START_POS
+ crypt_player_pos = CRYPT_START
  verdant_player_pos = VERDANT_START
  frost_player_pos = FROST_START
  player_pos = START_POS
@@ -1685,6 +1688,8 @@ func _restore_enemy_states(saved_states, bounds_size: Vector2 = WORLD_SIZE) -> v
 func _save_game(silent: bool=false) -> void:
  if not started:
   return
+ if in_crystal_sanctum:
+  crypt_player_pos = player_pos
  if in_verdant_sanctum:
   verdant_player_pos = player_pos
  if in_frost_sanctum:
@@ -1705,6 +1710,7 @@ func _save_game(silent: bool=false) -> void:
    boss_state = {"name":str(enemy["name"]),"pos":[boss_pos.x,boss_pos.y],"hp":float(enemy["hp"]),"max_hp":float(enemy["max_hp"]),"damage":float(enemy["damage"]),"speed":float(enemy["speed"])}
    break
  var saved_overworld_pos: Vector2 = overworld_player_pos if in_instance else player_pos
+ var saved_crypt_pos: Vector2 = player_pos if in_crystal_sanctum else crypt_player_pos
  var saved_verdant_pos: Vector2 = player_pos if in_verdant_sanctum else verdant_player_pos
  var saved_frost_pos: Vector2 = player_pos if in_frost_sanctum else frost_player_pos
  var data := {
@@ -1712,6 +1718,7 @@ func _save_game(silent: bool=false) -> void:
   "race":race,
   "pos":[player_pos.x,player_pos.y],
   "overworld_pos":[saved_overworld_pos.x,saved_overworld_pos.y],
+  "crypt_pos":[saved_crypt_pos.x,saved_crypt_pos.y],
   "verdant_pos":[saved_verdant_pos.x,saved_verdant_pos.y],
   "frost_pos":[saved_frost_pos.x,saved_frost_pos.y],
   "in_crystal_sanctum":in_crystal_sanctum,
@@ -1802,6 +1809,7 @@ func _load_game() -> void:
  if not discovered_regions.has("Kamienny Krąg"):
   discovered_regions.append("Kamienny Krąg")
  overworld_player_pos = _parse_saved_position(data.get("overworld_pos",data.get("pos",[])),WORLD_SIZE,START_POS)
+ crypt_player_pos = _parse_saved_position(data.get("crypt_pos",[]),CRYPT_SIZE,CRYPT_START)
  verdant_player_pos = _parse_saved_position(data.get("verdant_pos",[]),VERDANT_SIZE,VERDANT_START)
  frost_player_pos = _parse_saved_position(data.get("frost_pos",[]),FROST_SIZE,FROST_START)
  var active_size := _active_world_size()
