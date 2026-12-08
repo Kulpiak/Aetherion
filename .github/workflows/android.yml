@@ -162,6 +162,13 @@ jobs:
           godot --headless --path . --script res://tests/test_rootwarden_combat.gd 2>&1 | tee /tmp/godot-rootwarden-combat-tests.log
           grep -q "AETHERION_ROOTWARDEN_COMBAT_TESTS: PASS" /tmp/godot-rootwarden-combat-tests.log
 
+      - name: Run cross-sanctum persistence tests
+        shell: bash
+        run: |
+          set -o pipefail
+          godot --headless --path . --script res://tests/test_sanctum_persistence.gd 2>&1 | tee /tmp/godot-sanctum-persistence-tests.log
+          grep -q "AETHERION_SANCTUM_PERSISTENCE_TESTS: PASS" /tmp/godot-sanctum-persistence-tests.log
+
       - name: Run Storm Crystal Sanctum instance tests
         shell: bash
         run: |
