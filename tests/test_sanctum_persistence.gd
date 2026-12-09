@@ -120,7 +120,8 @@ func _enemy_state_matches(enemies: Array, spawn_id: String, expected_hp: float, 
 	if index < 0:
 		return false
 	var enemy: Dictionary = enemies[index]
-	return is_equal_approx(float(enemy.get("hp",0.0)),expected_hp) and (enemy.get("pos",Vector2.ZERO) as Vector2).is_equal_approx(expected_position)
+	var restored_position: Vector2 = enemy.get("pos",Vector2.ZERO)
+	return is_equal_approx(float(enemy.get("hp",0.0)),expected_hp) and restored_position.is_equal_approx(expected_position)
 
 func _loot_matches(drops: Array, item_name: String, expected_position: Vector2, expected_life: float) -> bool:
 	for drop in drops:
