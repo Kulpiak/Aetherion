@@ -69,3 +69,11 @@ Broń jest rysowana w warstwie zależnej od kierunku postaci, aby przy ruchu ku 
 - Po zmianie etapu opis automatycznie odzwierciedla powrót do Kronikarza, badanie Wschodnich Ruin, walkę ze Strażnikiem Rdzenia lub ukończenie rozdziału.
 - Dziennik prezentuje nagrody przypisane do trzech głównych etapów; nie przyznaje ich ponownie i nie zastępuje istniejącej logiki questów.
 - Test regresji sprawdza widok dla etapów 0, 1, 2, 3, 5 i 6.
+
+
+## Trwałość trzech sanktuariów — rozszerzona regresja
+- Test integracyjny przechodzi przez Kryptę Kryształów, Sanktuarium Korzeni i Sanktuarium Burzowego Kryształu, zapisując stan każdej instancji przed powrotem do świata.
+- Po ponownym wczytaniu sprawdza osobno pozycje gracza, HP bossów, flagi pokonania strażników i odebrania reliktów.
+- Łupy są weryfikowane według nazwy przedmiotu, dokładnej pozycji i pozostałego czasu życia, a nie tylko liczby wpisów.
+- Stan zwykłego przeciwnika w każdym sanktuarium jest sprawdzany niezależnie przez HP i pozycję; stan przeciwnika i łupu świata zewnętrznego pozostaje odizolowany.
+- Test nie zmienia mechaniki rozgrywki ani formatu zapisu v8.
