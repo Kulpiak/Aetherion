@@ -42,34 +42,33 @@ func _run_tests() -> void:
 	game.crypt_loot_drops.clear()
 	game.verdant_loot_drops.clear()
 	game.frost_loot_drops.clear()
-	game.crypt_guardian_defeated = false
-	game.crypt_relic_claimed = false
-	game.verdant_guardian_defeated = false
-	game.verdant_relic_claimed = false
-	game.frost_guardian_defeated = false
-	game.frost_relic_claimed = false
-	game._load_game()
-
-	_check(game.in_frost_sanctum, "reload restores the active Frost instance")
-	_check(game.crypt_player_pos.is_equal_approx(Vector2(700.0,420.0)), "Crypt player position persists while outside that instance")
-	_check(game.verdant_player_pos.is_equal_approx(Vector2(720.0,430.0)), "Verdant player position persists while outside that instance")
-	_check(game.frost_player_pos.is_equal_approx(Vector2(740.0,440.0)), "Frost player position persists in the active instance")
-	_check(_enemy_hp(game.crypt_enemies,"crypt_guardian") == 311.0, "Crypt guardian health persists")
-	_check(_enemy_hp(game.verdant_enemies,"verdant_guardian") == 417.0, "Verdant guardian health persists")
-	_check(_enemy_hp(game.frost_enemies,"frost_guardian") == 523.0, "Frost guardian health persists")
-	_check(game.crypt_guardian_defeated and game.crypt_relic_claimed, "Crypt guardian and relic flags persist")
-	_check(game.verdant_guardian_defeated and game.verdant_relic_claimed, "Verdant guardian and relic flags persist")
-	_check(game.frost_guardian_defeated and game.frost_relic_claimed, "Frost guardian and relic flags persist")
-	_check(_loot_matches(game.crypt_loot_drops,"Odłamek Eterium",Vector2(718.0,432.0),52.0), "Crypt loot item, position and lifetime persist")
-	_check(_loot_matches(game.verdant_loot_drops,"Skóra bestii",Vector2(738.0,442.0),41.0), "Verdant loot item, position and lifetime persist")
-	_check(_loot_matches(game.frost_loot_drops,"Odłamek Eterium",Vector2(758.0,452.0),33.0), "Frost loot item, position and lifetime persist")
-	_check(_enemy_state_matches(game.crypt_enemies,"crypt_00",71.0,Vector2(380.0,290.0)), "Crypt regular enemy health and position persist")
-	_check(_enemy_state_matches(game.verdant_enemies,"verdant_00",83.0,Vector2(355.0,315.0)), "Verdant regular enemy health and position persist")
-	_check(_enemy_state_matches(game.frost_enemies,"frost_00",97.0,Vector2(365.0,325.0)), "Frost regular enemy health and position persist")
-	_check(is_equal_approx(float(game.overworld_enemies[0].get("hp",0.0)),37.0), "overworld enemy state remains isolated")
-	_check(_loot_matches(game.overworld_loot_drops,"Skóra bestii",Vector2(650.0,520.0),48.0), "overworld loot remains isolated")
-
 	game.queue_free()
+	await process_frame
+	var restored_game = GAME_SCRIPT.new()
+	root.add_child(restored_game)
+	await process_frame
+	restored_game._load_game()
+
+	_check(restored_game.in_frost_sanctum, "fresh game instance restores the active Frost instance")
+	_check(restored_game.crypt_player_pos.is_equal_approx(Vector2(700.0,420.0)), "Crypt player position persists while outside that instance")
+	_check(restored_game.verdant_player_pos.is_equal_approx(Vector2(720.0,430.0)), "Verdant player position persists while outside that instance")
+	_check(restored_game.frost_player_pos.is_equal_approx(Vector2(740.0,440.0)), "Frost player position persists in the active instance")
+	_check(_enemy_hp(restored_game.crypt_enemies,"crypt_guardian") == 311.0, "Crypt guardian health persists")
+	_check(_enemy_hp(restored_game.verdant_enemies,"verdant_guardian") == 417.0, "Verdant guardian health persists")
+	_check(_enemy_hp(restored_game.frost_enemies,"frost_guardian") == 523.0, "Frost guardian health persists")
+	_check(restored_game.crypt_guardian_defeated and restored_game.crypt_relic_claimed, "Crypt guardian and relic flags persist")
+	_check(restored_game.verdant_guardian_defeated and restored_game.verdant_relic_claimed, "Verdant guardian and relic flags persist")
+	_check(restored_game.frost_guardian_defeated and restored_game.frost_relic_claimed, "Frost guardian and relic flags persist")
+	_check(_loot_matches(restored_game.crypt_loot_drops,"Odłamek Eterium",Vector2(718.0,432.0),52.0), "Crypt loot item, position and lifetime persist")
+	_check(_loot_matches(restored_game.verdant_loot_drops,"Skóra bestii",Vector2(738.0,442.0),41.0), "Verdant loot item, position and lifetime persist")
+	_check(_loot_matches(restored_game.frost_loot_drops,"Odłamek Eterium",Vector2(758.0,452.0),33.0), "Frost loot item, position and lifetime persist")
+	_check(_enemy_state_matches(restored_game.crypt_enemies,"crypt_00",71.0,Vector2(380.0,290.0)), "Crypt regular enemy health and position persist")
+	_check(_enemy_state_matches(restored_game.verdant_enemies,"verdant_00",83.0,Vector2(355.0,315.0)), "Verdant regular enemy health and position persist")
+	_check(_enemy_state_matches(restored_game.frost_enemies,"frost_00",97.0,Vector2(365.0,325.0)), "Frost regular enemy health and position persist")
+	_check(is_equal_approx(float(restored_game.overworld_enemies[0].get("hp",0.0)),37.0), "overworld enemy state remains isolated")
+	_check(_loot_matches(restored_game.overworld_loot_drops,"Skóra bestii",Vector2(650.0,520.0),48.0), "overworld loot remains isolated")
+
+	restored_game.queue_free()
 	await process_frame
 	var save_path := ProjectSettings.globalize_path("user://aetherion_save.json")
 	if FileAccess.file_exists("user://aetherion_save.json"):
