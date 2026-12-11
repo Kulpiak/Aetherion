@@ -77,3 +77,10 @@ Broń jest rysowana w warstwie zależnej od kierunku postaci, aby przy ruchu ku 
 - Łupy są weryfikowane według nazwy przedmiotu, dokładnej pozycji i pozostałego czasu życia, a nie tylko liczby wpisów.
 - Stan zwykłego przeciwnika w każdym sanktuarium jest sprawdzany niezależnie przez HP i pozycję; stan przeciwnika i łupu świata zewnętrznego pozostaje odizolowany.
 - Test nie zmienia mechaniki rozgrywki ani formatu zapisu v8.
+
+
+## Trwałość ekwipunku — regresja świeżej instancji
+- Osobny test tworzy wyposażoną postać, zapisuje ekwipunek, materiały, mikstury, broń i pancerz, a następnie zwalnia obiekt gry i odtwarza dane w nowej instancji.
+- Test weryfikuje dokładne ilości przedmiotów, listę posiadanego wyposażenia, oba sloty, bieżące HP/Eterium oraz statystyki pochodne rasy i przedmiotów.
+- Nieprawidłowy przedmiot przypisany do obcego slotu jest odrzucany; poprawny pancerz pozostaje wyposażony, a odrzucona broń nie dodaje statystyk.
+- Test działa na istniejącym schemacie zapisu v8 i jest uruchamiany w Android GitHub Actions.
