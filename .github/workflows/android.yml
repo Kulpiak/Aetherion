@@ -190,6 +190,13 @@ jobs:
           godot --headless --path . --script res://tests/test_crafting.gd 2>&1 | tee /tmp/godot-crafting-tests.log
           grep -q "AETHERION_CRAFT_TESTS: PASS" /tmp/godot-crafting-tests.log
 
+      - name: Run fresh-instance equipment persistence tests
+        shell: bash
+        run: |
+          set -o pipefail
+          godot --headless --path . --script res://tests/test_equipment_persistence.gd 2>&1 | tee /tmp/godot-equipment-persistence-tests.log
+          grep -q "AETHERION_EQUIPMENT_PERSISTENCE_TESTS: PASS" /tmp/godot-equipment-persistence-tests.log
+
       - name: Verify Android launcher icons
         shell: bash
         run: |
