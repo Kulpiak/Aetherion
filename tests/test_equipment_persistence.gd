@@ -15,7 +15,7 @@ func _run_tests() -> void:
 	game._start_game("Terranie")
 
 	game.inventory = {"Mikstura HP":7,"Odłamek Eterium":23,"Skóra bestii":19}
-	game.owned_gear = ["Ostrze Wędrowcy","Tunika Wędrowcy","Ostrze Eterium","Pancerz Łowcy"]
+	game.owned_gear = ["Ostrze Wędrowca","Tunika Wędrowca","Ostrze Eterium","Pancerz Łowcy"]
 	game.equipment = {"Broń":"Ostrze Eterium","Pancerz":"Pancerz Łowcy"}
 	game.atk = 20
 	game.defense = 9
