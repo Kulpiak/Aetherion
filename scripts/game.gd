@@ -1828,7 +1828,7 @@ func _load_game() -> void:
  owned_gear.append("Ostrze Wędrowca")
  owned_gear.append("Tunika Wędrowca")
  var saved_owned_gear = data.get("owned_gear",[])
- var has_ownership_list := typeof(saved_owned_gear) == TYPE_ARRAY
+ var has_ownership_list := data.has("owned_gear")
  if has_ownership_list:
   for saved_gear in saved_owned_gear:
    var gear_name := str(saved_gear)
