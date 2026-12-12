@@ -1824,26 +1824,27 @@ func _load_game() -> void:
   for item_name in inventory.keys():
    if saved_inventory.has(item_name):
     inventory[item_name] = clampi(int(saved_inventory[item_name]),0,999999)
+ owned_gear.clear()
+ owned_gear.append("Ostrze Wędrowca")
+ owned_gear.append("Tunika Wędrowca")
+ var saved_owned_gear = data.get("owned_gear",[])
+ var has_ownership_list := typeof(saved_owned_gear) == TYPE_ARRAY
+ if has_ownership_list:
+  for saved_gear in saved_owned_gear:
+   var gear_name := str(saved_gear)
+   if GEAR_STATS.has(gear_name) and not owned_gear.has(gear_name):
+    owned_gear.append(gear_name)
  equipment = {"Broń":"Ostrze Wędrowca","Pancerz":"Tunika Wędrowca"}
  var saved_equipment = data.get("equipment",{})
  if typeof(saved_equipment) == TYPE_DICTIONARY:
   for slot_name in equipment.keys():
    var candidate := str(saved_equipment.get(slot_name,equipment[slot_name]))
-   if GEAR_STATS.has(candidate) and str(GEAR_STATS[candidate].get("slot","")) == str(slot_name):
+   var valid_slot := GEAR_STATS.has(candidate) and str(GEAR_STATS[candidate].get("slot","")) == str(slot_name)
+   var owned_item := not has_ownership_list or owned_gear.has(candidate)
+   if valid_slot and owned_item:
     equipment[slot_name] = candidate
- owned_gear.clear()
- owned_gear.append("Ostrze Wędrowca")
- owned_gear.append("Tunika Wędrowca")
- var saved_owned_gear = data.get("owned_gear",[])
- if typeof(saved_owned_gear) == TYPE_ARRAY:
-  for saved_gear in saved_owned_gear:
-   var gear_name := str(saved_gear)
-   if GEAR_STATS.has(gear_name) and not owned_gear.has(gear_name):
-    owned_gear.append(gear_name)
- for equipped_item in equipment.values():
-  var equipped_name := str(equipped_item)
-  if not owned_gear.has(equipped_name):
-   owned_gear.append(equipped_name)
+    if not owned_gear.has(candidate):
+     owned_gear.append(candidate)
  var race_stats: Dictionary = RACES[race]
  atk = int(race_stats["atk"])+(level-1)*2
  defense = int(race_stats["def"])+(level-1)
