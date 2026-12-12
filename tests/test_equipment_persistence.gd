@@ -58,6 +58,17 @@ func _run_tests() -> void:
 	_check(str(restored.equipment.get("Pancerz","")) == "Pancerz Łowcy","valid armor slot survives malformed weapon entry")
 	_check(restored.atk == 13 and restored.defense == 9,"rejected weapon does not leak attack stats and armor stats remain valid")
 
+	# A valid item listed in an equipment slot is still rejected if the current
+	# ownership list does not contain it. This prevents edited saves granting gear.
+	var unowned_data: Dictionary = saved_data.duplicate(true)
+	unowned_data["owned_gear"] = ["Ostrze Wędrowca","Tunika Wędrowca"]
+	unowned_data["equipment"] = {"Broń":"Ostrze Eterium","Pancerz":"Tunika Wędrowca"}
+	_write_save(unowned_data)
+	restored._load_game()
+	_check(str(restored.equipment.get("Broń","")) == "Ostrze Wędrowca","unowned but valid weapon is not restored from a current-schema save")
+	_check(not restored.owned_gear.has("Ostrze Eterium"),"unowned weapon is not silently added to ownership")
+	_check(restored.atk == 13 and restored.defense == 5,"unowned weapon contributes no derived combat stats")
+
 	restored.queue_free()
 	await process_frame
 	_clear_save()
