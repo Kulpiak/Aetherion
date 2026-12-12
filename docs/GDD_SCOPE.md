@@ -84,3 +84,10 @@ Broń jest rysowana w warstwie zależnej od kierunku postaci, aby przy ruchu ku 
 - Test weryfikuje dokładne ilości przedmiotów, listę posiadanego wyposażenia, oba sloty, bieżące HP/Eterium oraz statystyki pochodne rasy i przedmiotów.
 - Nieprawidłowy przedmiot przypisany do obcego slotu jest odrzucany; poprawny pancerz pozostaje wyposażony, a odrzucona broń nie dodaje statystyk.
 - Test działa na istniejącym schemacie zapisu v8 i jest uruchamiany w Android GitHub Actions.
+
+
+## Walidacja własności wyposażenia przy odczycie
+- W zapisach zawierających pole owned_gear przedmiot w slocie jest odtwarzany tylko wtedy, gdy znajduje się na liście posiadanych przedmiotów i jego typ slotu jest zgodny.
+- Nieprawidłowe lub nieposiadane wyposażenie wraca do bezpiecznego wyposażenia startowego i nie dodaje bonusów statystyk.
+- Zapisy sprzed wprowadzenia owned_gear zachowują kompatybilność migracji: poprawnie przypisany przedmiot zapisany w slocie zostaje zachowany i dodany do odtworzonej listy posiadania.
+- Test świeżej instancji obejmuje próbę przyznania nieposiadanej broni przez ręczną modyfikację pola equipment.
