@@ -1536,7 +1536,8 @@ func _show_panel(panel_name: String) -> void:
   for gear_name in owned_gear:
    var gear_button := Button.new()
    var slot_name := str(GEAR_STATS[gear_name]["slot"])
-   gear_button.text = "⚔\\n%s\\n%s" % [gear_name, "ZAŁOŻONE" if equipment.get(slot_name,"") == gear_name else "W PLECAKU"]
+   gear_button.text = "⚔\\n%s • %s\\n%s" % [gear_name, _gear_rarity_for(gear_name), "ZAŁOŻONE" if equipment.get(slot_name,"") == gear_name else "W PLECAKU"]
+   gear_button.add_theme_color_override("font_color",_gear_rarity_color(gear_name))
    gear_button.custom_minimum_size = Vector2(150, 78)
    gear_button.add_theme_font_size_override("font_size", 12)
    gear_button.pressed.connect(func(): _show_item_detail(gear_name))
