@@ -91,3 +91,11 @@ Broń jest rysowana w warstwie zależnej od kierunku postaci, aby przy ruchu ku 
 - Nieprawidłowe lub nieposiadane wyposażenie wraca do bezpiecznego wyposażenia startowego i nie dodaje bonusów statystyk.
 - Zapisy sprzed wprowadzenia owned_gear zachowują kompatybilność migracji: poprawnie przypisany przedmiot zapisany w slocie zostaje zachowany i dodany do odtworzonej listy posiadania.
 - Test świeżej instancji obejmuje próbę przyznania nieposiadanej broni przez ręczną modyfikację pola equipment.
+
+
+## Rzadkość wyposażenia — fundament prezentacji
+- Katalog rzadkości definiuje pięć uporządkowanych poziomów: Pospolity, Niepospolity, Rzadki, Epicki i Legendarny.
+- Każdy istniejący przedmiot wyposażenia ma jawne przypisanie rzadkości; wyposażenie startowe jest pospolite, a dwa przedmioty wytwarzane w obecnym rzemiośle są rzadkie.
+- Plecak pokazuje poziom rzadkości obok nazwy przedmiotu i stosuje przypisany kolor tekstu; szczegóły przedmiotu pokazują również jego rzadkość.
+- Test regresji sprawdza kompletność pięciu poziomów, ich kolejność, przypisania wszystkich aktualnych przedmiotów i rozróżnienie kolorów.
+- Ten etap nie dodaje jeszcze losowych statystyk, dropów epickich/legendarnych ani nowych receptur; poziomy te stanowią katalog do kolejnych etapów.
