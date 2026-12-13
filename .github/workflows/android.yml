@@ -197,6 +197,13 @@ jobs:
           godot --headless --path . --script res://tests/test_equipment_persistence.gd 2>&1 | tee /tmp/godot-equipment-persistence-tests.log
           grep -q "AETHERION_EQUIPMENT_PERSISTENCE_TESTS: PASS" /tmp/godot-equipment-persistence-tests.log
 
+      - name: Run gear rarity metadata tests
+        shell: bash
+        run: |
+          set -o pipefail
+          godot --headless --path . --script res://tests/test_gear_rarity.gd 2>&1 | tee /tmp/godot-gear-rarity-tests.log
+          grep -q "AETHERION_GEAR_RARITY_TESTS: PASS" /tmp/godot-gear-rarity-tests.log
+
       - name: Verify Android launcher icons
         shell: bash
         run: |
