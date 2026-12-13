@@ -178,6 +178,19 @@ const GEAR_STATS := {
  "Ostrze Eterium":{"slot":"Broń","atk":7,"def":0,"hp":0},
  "Pancerz Łowcy":{"slot":"Pancerz","atk":0,"def":4,"hp":30}
 }
+const GEAR_RARITY := {
+ "Ostrze Wędrowca":"Pospolity",
+ "Tunika Wędrowca":"Pospolity",
+ "Ostrze Eterium":"Rzadki",
+ "Pancerz Łowcy":"Rzadki"
+}
+const RARITY_PRESENTATION := {
+ "Pospolity":{"color":"#b9c5cf","rank":1},
+ "Niepospolity":{"color":"#75d69a","rank":2},
+ "Rzadki":{"color":"#64b9f4","rank":3},
+ "Epicki":{"color":"#bd8af0","rank":4},
+ "Legendarny":{"color":"#f2bd62","rank":5}
+}
 var boss_spawned := false
 var boss_defeated := false
 var autosave_timer := 0.0
@@ -1617,6 +1630,19 @@ func _craft_item(item_name: String) -> void:
  _equip_gear(item_name)
  _say("Wytworzono i założono: %s." % item_name)
  _show_panel("Ekwipunek")
+
+func _gear_rarity_for(item_name: String) -> String:
+ return str(GEAR_RARITY.get(item_name,"Pospolity"))
+
+func _gear_rarity_color(item_name: String) -> Color:
+ var rarity := _gear_rarity_for(item_name)
+ var presentation: Dictionary = RARITY_PRESENTATION.get(rarity,RARITY_PRESENTATION["Pospolity"])
+ return Color(str(presentation["color"]))
+
+func _gear_rarity_rank(item_name: String) -> int:
+ var rarity := _gear_rarity_for(item_name)
+ var presentation: Dictionary = RARITY_PRESENTATION.get(rarity,RARITY_PRESENTATION["Pospolity"])
+ return int(presentation["rank"])
 
 func _equip_gear(item_name: String) -> void:
  if not GEAR_STATS.has(item_name):
