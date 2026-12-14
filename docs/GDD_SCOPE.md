@@ -99,3 +99,12 @@ Broń jest rysowana w warstwie zależnej od kierunku postaci, aby przy ruchu ku 
 - Plecak pokazuje poziom rzadkości obok nazwy przedmiotu i stosuje przypisany kolor tekstu; szczegóły przedmiotu pokazują również jego rzadkość.
 - Test regresji sprawdza kompletność pięciu poziomów, ich kolejność, przypisania wszystkich aktualnych przedmiotów i rozróżnienie kolorów.
 - Ten etap nie dodaje jeszcze losowych statystyk, dropów epickich/legendarnych ani nowych receptur; poziomy te stanowią katalog do kolejnych etapów.
+
+
+## Unikalne nagrody trzech sanktuariów
+- Matriarcha Geody przyznaje epicką broń Rozszczepienie Geody (+11 ataku).
+- Strażnik Splotu przyznaje epicki Pancerz Żywego Splotu (+7 obrony, +55 maksymalnego HP).
+- Władca Burzowego Kryształu przyznaje legendarną broń Korona Nawałnicy (+16 ataku, +2 obrony, +20 maksymalnego HP).
+- Nagrody trafiają bezpośrednio na listę posiadanego wyposażenia po pokonaniu właściwego bossa; nie są losowane i nie mogą zostać przyznane drugi raz tej samej postaci.
+- Przedmioty korzystają z istniejących slotów, bonusów statystyk, prezentacji rzadkości i zapisu owned_gear w schemacie v8.
+- Test regresji sprawdza metadane, slot, statystyki, rzadkość oraz idempotencję przyznania. Nie deklaruje jeszcze dedykowanych sprite'ów ani losowego systemu dropu.
