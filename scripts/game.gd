@@ -176,13 +176,19 @@ const GEAR_STATS := {
  "Ostrze Wędrowca":{"slot":"Broń","atk":0,"def":0,"hp":0},
  "Tunika Wędrowca":{"slot":"Pancerz","atk":0,"def":0,"hp":0},
  "Ostrze Eterium":{"slot":"Broń","atk":7,"def":0,"hp":0},
- "Pancerz Łowcy":{"slot":"Pancerz","atk":0,"def":4,"hp":30}
+ "Pancerz Łowcy":{"slot":"Pancerz","atk":0,"def":4,"hp":30},
+ "Rozszczepienie Geody":{"slot":"Broń","atk":11,"def":0,"hp":0},
+ "Pancerz Żywego Splotu":{"slot":"Pancerz","atk":0,"def":7,"hp":55},
+ "Korona Nawałnicy":{"slot":"Broń","atk":16,"def":2,"hp":20}
 }
 const GEAR_RARITY := {
  "Ostrze Wędrowca":"Pospolity",
  "Tunika Wędrowca":"Pospolity",
  "Ostrze Eterium":"Rzadki",
- "Pancerz Łowcy":"Rzadki"
+ "Pancerz Łowcy":"Rzadki",
+ "Rozszczepienie Geody":"Epicki",
+ "Pancerz Żywego Splotu":"Epicki",
+ "Korona Nawałnicy":"Legendarny"
 }
 const RARITY_PRESENTATION := {
  "Pospolity":{"color":"#b9c5cf","rank":1},
@@ -1356,16 +1362,19 @@ func _kill_enemy(index: int) -> void:
   loot_drops.append({"item":"Odłamek Eterium","pos":enemy["pos"]+Vector2(rng.randf_range(-16,16),rng.randf_range(-16,16)),"life":60.0})
  if is_crypt_boss:
   crypt_guardian_defeated = true
+  _grant_boss_gear("Rozszczepienie Geody")
   gold += 120
   _grant_xp(180)
   _say("MATRIARCHA GEODY POKONANA! Rdzeń sanktuarium jest odsłonięty.")
  elif is_verdant_boss:
   verdant_guardian_defeated = true
+  _grant_boss_gear("Pancerz Żywego Splotu")
   gold += 150
   _grant_xp(220)
   _say("STRAŻNIK SPLOTU POKONANY! Serce pradawnego drzewa odzyskuje blask.")
  elif bool(enemy.get("is_frost_boss",false)):
   frost_guardian_defeated = true
+  _grant_boss_gear("Korona Nawałnicy")
   gold += 180
   _grant_xp(260)
   _say("WŁADCA BURZOWEGO KRYSZTAŁU POKONANY! Lodowe serce nawałnicy jest odsłonięte.")
@@ -1631,6 +1640,13 @@ func _craft_item(item_name: String) -> void:
  _equip_gear(item_name)
  _say("Wytworzono i założono: %s." % item_name)
  _show_panel("Ekwipunek")
+
+func _grant_boss_gear(item_name: String) -> bool:
+ if not GEAR_STATS.has(item_name) or owned_gear.has(item_name):
+  return false
+ owned_gear.append(item_name)
+ _say("ŁUP BOSSOWSKI: %s (%s)!" % [item_name,_gear_rarity_for(item_name)])
+ return true
 
 func _gear_rarity_for(item_name: String) -> String:
  return str(GEAR_RARITY.get(item_name,"Pospolity"))
