@@ -204,6 +204,13 @@ jobs:
           godot --headless --path . --script res://tests/test_gear_rarity.gd 2>&1 | tee /tmp/godot-gear-rarity-tests.log
           grep -q "AETHERION_GEAR_RARITY_TESTS: PASS" /tmp/godot-gear-rarity-tests.log
 
+      - name: Run unique sanctum boss reward tests
+        shell: bash
+        run: |
+          set -o pipefail
+          godot --headless --path . --script res://tests/test_boss_rewards.gd 2>&1 | tee /tmp/godot-boss-rewards-tests.log
+          grep -q "AETHERION_BOSS_REWARD_TESTS: PASS" /tmp/godot-boss-rewards-tests.log
+
       - name: Verify Android launcher icons
         shell: bash
         run: |
