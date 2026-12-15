@@ -41,8 +41,8 @@ func _run() -> void:
    "hit_flash":0.0,
    "walk_phase":0.0,
    "facing":Vector2.DOWN,
-   str(reward["kind"]):true
   }
+  boss[str(reward["kind"])] = true
   game.enemies.append(boss)
   game._kill_enemy(0)
   _check(bool(game.get(str(reward["flag"]))),"actual boss defeat sets its persistent flag: "+item_name)
