@@ -1595,7 +1595,7 @@ func _show_item_detail(item_name: String) -> void:
  description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  if GEAR_STATS.has(item_name):
   var stats: Dictionary = GEAR_STATS[item_name]
-   description.text = "Rzadkość: %s\\nSlot: %s\\nAtak: +%d\\nObrona: +%d\\nMaksymalne HP: +%d\\n%s" % [_gear_rarity_for(item_name),stats["slot"],stats["atk"],stats["def"],stats["hp"],"Aktualnie założone" if equipment.get(str(stats["slot"]),"") == item_name else "Gotowe do założenia"]
+  description.text = "Rzadkość: %s\\nSlot: %s\\nAtak: +%d\\nObrona: +%d\\nMaksymalne HP: +%d\\n%s" % [_gear_rarity_for(item_name),stats["slot"],stats["atk"],stats["def"],stats["hp"],"Aktualnie założone" if equipment.get(str(stats["slot"]),"") == item_name else "Gotowe do założenia"]
  else:
   description.text = "Ilość w plecaku: %d\\n%s" % [int(inventory.get(item_name,0)), "Przywraca 60 HP." if item_name == "Mikstura HP" else "Materiał wykorzystywany w rzemiośle."]
  box.add_child(description)
