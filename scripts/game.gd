@@ -1871,7 +1871,7 @@ func _load_game() -> void:
  owned_gear.append("Ostrze Wędrowca")
  owned_gear.append("Tunika Wędrowca")
  var saved_owned_gear = data.get("owned_gear",[])
- var has_ownership_list := data.has("owned_gear")
+ var has_ownership_list: bool = data.has("owned_gear")
  if has_ownership_list:
   for saved_gear in saved_owned_gear:
    var gear_name := str(saved_gear)
@@ -1883,7 +1883,7 @@ func _load_game() -> void:
   for slot_name in equipment.keys():
    var candidate := str(saved_equipment.get(slot_name,equipment[slot_name]))
    var valid_slot := GEAR_STATS.has(candidate) and str(GEAR_STATS[candidate].get("slot","")) == str(slot_name)
-   var owned_item := not has_ownership_list or owned_gear.has(candidate)
+   var owned_item: bool = (not has_ownership_list) or owned_gear.has(candidate)
    if valid_slot and owned_item:
     equipment[slot_name] = candidate
     if not owned_gear.has(candidate):
