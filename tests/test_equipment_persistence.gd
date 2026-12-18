@@ -69,6 +69,18 @@ func _run_tests() -> void:
 	_check(not restored.owned_gear.has("Ostrze Eterium"),"unowned weapon is not silently added to ownership")
 	_check(restored.atk == 13 and restored.defense == 5,"unowned weapon contributes no derived combat stats")
 
+	# A malformed ownership field must not be iterated as if it were an array.
+	# Keep the equipment fallback safe instead of aborting the save load.
+	var malformed_ownership_data: Dictionary = saved_data.duplicate(true)
+	malformed_ownership_data["owned_gear"] = "not-an-array"
+	malformed_ownership_data["equipment"] = {"Broń":"Ostrze Eterium","Pancerz":"Pancerz Łowcy"}
+	_write_save(malformed_ownership_data)
+	restored._load_game()
+	_check(str(restored.equipment.get("Broń","")) == "Ostrze Wędrowca","malformed ownership list rejects saved weapon")
+	_check(str(restored.equipment.get("Pancerz","")) == "Tunika Wędrowca","malformed ownership list rejects saved armor")
+	_check(not restored.owned_gear.has("Ostrze Eterium") and not restored.owned_gear.has("Pancerz Łowcy"),"malformed ownership list cannot grant equipment")
+	_check(restored.atk == 13 and restored.defense == 5,"malformed ownership list cannot inject equipment stats")
+
 	restored.queue_free()
 	await process_frame
 	_clear_save()
