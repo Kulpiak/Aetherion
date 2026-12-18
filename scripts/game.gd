@@ -1872,7 +1872,7 @@ func _load_game() -> void:
  owned_gear.append("Tunika Wędrowca")
  var saved_owned_gear = data.get("owned_gear",[])
  var has_ownership_list: bool = data.has("owned_gear")
- if has_ownership_list:
+ if has_ownership_list and typeof(saved_owned_gear) == TYPE_ARRAY:
   for saved_gear in saved_owned_gear:
    var gear_name := str(saved_gear)
    if GEAR_STATS.has(gear_name) and not owned_gear.has(gear_name):
