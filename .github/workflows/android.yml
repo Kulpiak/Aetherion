@@ -15,6 +15,7 @@ on:
 jobs:
   android:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     container:
       image: barichello/godot-ci:4.4.1
     env:
@@ -86,137 +87,41 @@ jobs:
             exit 1
           fi
 
-      - name: Run save migration and persistence tests
+      - name: Run save and progression regression tests
         shell: bash
         run: |
           set -o pipefail
-          godot --headless --path . --script res://tests/test_enemy_save.gd 2>&1 | tee /tmp/godot-save-tests.log
-          grep -q "AETHERION_SAVE_TESTS: PASS" /tmp/godot-save-tests.log
-
-      - name: Run quest progression and save migration tests
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_quest_progress.gd 2>&1 | tee /tmp/godot-quest-tests.log
-          grep -q "AETHERION_QUEST_PROGRESS_TESTS: PASS" /tmp/godot-quest-tests.log
-      - name: Run quest journal tests
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_quest_journal.gd 2>&1 | tee /tmp/godot-quest-journal-tests.log
-          grep -q "AETHERION_QUEST_JOURNAL_TESTS: PASS" /tmp/godot-quest-journal-tests.log
-
-      - name: Run race Core Awakening tests
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_race_awakening.gd 2>&1 | tee /tmp/godot-awakening-tests.log
-          grep -q "AETHERION_AWAKENING_TESTS: PASS" /tmp/godot-awakening-tests.log
-
-      - name: Run race-specific attack art tests
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_race_attack_art.gd 2>&1 | tee /tmp/godot-race-attack-art-tests.log
-          grep -q "AETHERION_RACE_ATTACK_ART_TESTS: PASS" /tmp/godot-race-attack-art-tests.log
-
-      - name: Run race-specific weapon art tests
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_race_weapon_art.gd 2>&1 | tee /tmp/godot-race-weapon-art-tests.log
-          grep -q "AETHERION_RACE_WEAPON_ART_TESTS: PASS" /tmp/godot-race-weapon-art-tests.log
-
-      - name: Run player combat animation tests
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_player_animation.gd 2>&1 | tee /tmp/godot-player-animation-tests.log
-          grep -q "AETHERION_PLAYER_ANIMATION_TESTS: PASS" /tmp/godot-player-animation-tests.log
-
-      - name: Run Crystal Sanctum instance tests
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_crystal_sanctum.gd 2>&1 | tee /tmp/godot-crypt-tests.log
-          grep -q "AETHERION_CRYPT_TESTS: PASS" /tmp/godot-crypt-tests.log
-
-      - name: Run Geode Matriarch combat tests
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_geode_matriarch_combat.gd 2>&1 | tee /tmp/godot-geode-combat-tests.log
-          grep -q "AETHERION_GEODE_COMBAT_TESTS: PASS" /tmp/godot-geode-combat-tests.log
-
-      - name: Run Verdant Sanctum instance tests
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_verdant_sanctum.gd 2>&1 | tee /tmp/godot-verdant-tests.log
-          grep -q "AETHERION_VERDANT_TESTS: PASS" /tmp/godot-verdant-tests.log
-
-      - name: Run Root Warden combat tests
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_rootwarden_combat.gd 2>&1 | tee /tmp/godot-rootwarden-combat-tests.log
-          grep -q "AETHERION_ROOTWARDEN_COMBAT_TESTS: PASS" /tmp/godot-rootwarden-combat-tests.log
-
-      - name: Run cross-sanctum persistence tests
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_sanctum_persistence.gd 2>&1 | tee /tmp/godot-sanctum-persistence-tests.log
+          tests=(
+            "test_enemy_save.gd:AETHERION_SAVE_TESTS: PASS"
+            "test_quest_progress.gd:AETHERION_QUEST_PROGRESS_TESTS: PASS"
+            "test_quest_journal.gd:AETHERION_QUEST_JOURNAL_TESTS: PASS"
+            "test_race_awakening.gd:AETHERION_AWAKENING_TESTS: PASS"
+            "test_race_attack_art.gd:AETHERION_RACE_ATTACK_ART_TESTS: PASS"
+            "test_race_weapon_art.gd:AETHERION_RACE_WEAPON_ART_TESTS: PASS"
+            "test_player_animation.gd:AETHERION_PLAYER_ANIMATION_TESTS: PASS"
+            "test_crystal_sanctum.gd:AETHERION_CRYPT_TESTS: PASS"
+            "test_geode_matriarch_combat.gd:AETHERION_GEODE_COMBAT_TESTS: PASS"
+            "test_verdant_sanctum.gd:AETHERION_VERDANT_TESTS: PASS"
+            "test_rootwarden_combat.gd:AETHERION_ROOTWARDEN_COMBAT_TESTS: PASS"
+            "test_frost_sanctum.gd:AETHERION_FROST_TESTS: PASS"
+            "test_stormwarden_combat.gd:AETHERION_STORM_COMBAT_TESTS: PASS"
+            "test_crafting.gd:AETHERION_CRAFT_TESTS: PASS"
+            "test_equipment_persistence.gd:AETHERION_EQUIPMENT_PERSISTENCE_TESTS: PASS"
+            "test_gear_rarity.gd:AETHERION_GEAR_RARITY_TESTS: PASS"
+            "test_boss_rewards.gd:AETHERION_BOSS_REWARD_TESTS: PASS"
+            "test_android_icons.gd:AETHERION_ICON_TESTS: PASS"
+          )
+          for entry in "${tests[@]}"; do
+            file="${entry%%:*}"
+            marker="${entry#*:}"
+            log="/tmp/${file%.gd}.log"
+            echo "Running $file"
+            timeout 120s godot --headless --path . --script "res://tests/$file" 2>&1 | tee "$log"
+            grep -q "$marker" "$log"
+          done
+          echo "Running cross-sanctum persistence test with a 120-second guard"
+          timeout 120s godot --headless --path . --script res://tests/test_sanctum_persistence.gd 2>&1 | tee /tmp/godot-sanctum-persistence-tests.log
           grep -q "AETHERION_SANCTUM_PERSISTENCE_TESTS: PASS" /tmp/godot-sanctum-persistence-tests.log
-
-      - name: Run Storm Crystal Sanctum instance tests
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_frost_sanctum.gd 2>&1 | tee /tmp/godot-frost-tests.log
-          grep -q "AETHERION_FROST_TESTS: PASS" /tmp/godot-frost-tests.log
-
-      - name: Run Storm Warden combat tests
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_stormwarden_combat.gd 2>&1 | tee /tmp/godot-storm-combat-tests.log
-          grep -q "AETHERION_STORM_COMBAT_TESTS: PASS" /tmp/godot-storm-combat-tests.log
-
-      - name: Run crafting recipe tests
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_crafting.gd 2>&1 | tee /tmp/godot-crafting-tests.log
-          grep -q "AETHERION_CRAFT_TESTS: PASS" /tmp/godot-crafting-tests.log
-
-      - name: Run fresh-instance equipment persistence tests
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_equipment_persistence.gd 2>&1 | tee /tmp/godot-equipment-persistence-tests.log
-          grep -q "AETHERION_EQUIPMENT_PERSISTENCE_TESTS: PASS" /tmp/godot-equipment-persistence-tests.log
-
-      - name: Run gear rarity metadata tests
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_gear_rarity.gd 2>&1 | tee /tmp/godot-gear-rarity-tests.log
-          grep -q "AETHERION_GEAR_RARITY_TESTS: PASS" /tmp/godot-gear-rarity-tests.log
-
-      - name: Run unique sanctum boss reward tests
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_boss_rewards.gd 2>&1 | tee /tmp/godot-boss-rewards-tests.log
-          grep -q "AETHERION_BOSS_REWARD_TESTS: PASS" /tmp/godot-boss-rewards-tests.log
-
-      - name: Verify Android launcher icons
-        shell: bash
-        run: |
-          set -o pipefail
-          godot --headless --path . --script res://tests/test_android_icons.gd 2>&1 | tee /tmp/godot-icon-tests.log
-          grep -q "AETHERION_ICON_TESTS: PASS" /tmp/godot-icon-tests.log
 
       - name: Export Android debug APK
         run: |
