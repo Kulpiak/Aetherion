@@ -9,6 +9,7 @@ on:
       - '**.tscn'
       - '**.godot'
       - 'assets/**'
+      - 'tests/**'
       - 'export_presets.cfg'
       - '.github/workflows/android.yml'
 
