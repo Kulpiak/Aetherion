@@ -18,7 +18,8 @@ func _run_tests() -> void:
 	world_enemy["hp"] = 37.0
 	world_enemy["pos"] = Vector2(620.0, 510.0)
 	game.enemies[0] = world_enemy
-	game.overworld_loot_drops = [{"item":"Skóra bestii","pos":Vector2(650.0,520.0),"life":48.0}]
+	game.overworld_loot_drops.clear()
+	game.overworld_loot_drops.append({"item":"Skóra bestii","pos":Vector2(650.0,520.0),"life":48.0})
 	game.loot_drops = game.overworld_loot_drops
 
 	_test_instance(game, "crypt", GAME_SCRIPT.CRYPT_ENTRY, GAME_SCRIPT.CRYPT_EXIT, "crypt_guardian", 311.0, Vector2(700.0, 420.0), "crypt_00", 71.0, Vector2(380.0, 290.0), "Odłamek Eterium", Vector2(718.0, 432.0), 52.0)
