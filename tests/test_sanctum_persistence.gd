@@ -32,6 +32,10 @@ func _run_tests() -> void:
 	game.verdant_relic_claimed = true
 	game.frost_guardian_defeated = true
 	game.frost_relic_claimed = true
+	# Re-enter Frost so the round-trip verifies an active instance, not the overworld.
+	game.player_pos = GAME_SCRIPT.FROST_ENTRY
+	game._location_interact()
+	game.player_pos = Vector2(740.0, 440.0)
 	game._save_game(true)
 
 	game.crypt_player_pos = GAME_SCRIPT.CRYPT_START
