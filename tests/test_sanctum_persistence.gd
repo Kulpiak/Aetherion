@@ -55,8 +55,8 @@ func _run_tests() -> void:
 	restored_game._load_game()
 
 	_check(restored_game.in_frost_sanctum, "fresh game instance restores the active Frost instance")
-	_check(restored_game.crypt_player_pos.is_equal_approx(Vector2(700.0,420.0)), "Crypt player position persists while outside that instance")
-	_check(restored_game.verdant_player_pos.is_equal_approx(Vector2(720.0,430.0)), "Verdant player position persists while outside that instance")
+	_check(restored_game.crypt_player_pos.is_equal_approx(GAME_SCRIPT.CRYPT_EXIT), "Crypt player position persists while outside that instance")
+	_check(restored_game.verdant_player_pos.is_equal_approx(GAME_SCRIPT.VERDANT_EXIT), "Verdant player position persists while outside that instance")
 	_check(restored_game.frost_player_pos.is_equal_approx(Vector2(740.0,440.0)), "Frost player position persists in the active instance")
 	_check(_enemy_hp(restored_game.crypt_enemies,"crypt_guardian") == 311.0, "Crypt guardian health persists")
 	_check(_enemy_hp(restored_game.verdant_enemies,"verdant_guardian") == 417.0, "Verdant guardian health persists")
