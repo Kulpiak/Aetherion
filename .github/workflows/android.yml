@@ -110,6 +110,7 @@ jobs:
             "test_equipment_persistence.gd:AETHERION_EQUIPMENT_PERSISTENCE_TESTS: PASS"
             "test_gear_rarity.gd:AETHERION_GEAR_RARITY_TESTS: PASS"
             "test_boss_rewards.gd:AETHERION_BOSS_REWARD_TESTS: PASS"
+            "test_boss_gear_visuals.gd:AETHERION_BOSS_GEAR_VISUAL_TESTS: PASS"
             "test_android_icons.gd:AETHERION_ICON_TESTS: PASS"
           )
           for entry in "${tests[@]}"; do
