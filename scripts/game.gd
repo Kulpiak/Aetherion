@@ -47,6 +47,7 @@ const REGION_CREATURE_ATLAS: Texture2D = preload("res://assets/aetherion_region_
 const PLAYER_DIRECTION_ATLAS: Texture2D = preload("res://assets/aetherion_player_directions.svg")
 const RACE_ATTACK_ATLAS: Texture2D = preload("res://assets/aetherion_race_attack_glyphs.svg")
 const RACE_WEAPON_ATLAS: Texture2D = preload("res://assets/aetherion_race_weapons.svg")
+const BOSS_GEAR_ATLAS: Texture2D = preload("res://assets/aetherion_boss_gear.svg")
 const CRYSTAL_SANCTUM_TEXTURE: Texture2D = preload("res://assets/aetherion_crystal_sanctum.svg")
 const CRYSTAL_GUARDIAN_TEXTURE: Texture2D = preload("res://assets/aetherion_crystal_guardian.svg")
 const GEODE_SHARD_TEXTURE: Texture2D = preload("res://assets/aetherion_geode_shard.svg")
@@ -180,6 +181,11 @@ const GEAR_STATS := {
  "Rozszczepienie Geody":{"slot":"Broń","atk":11,"def":0,"hp":0},
  "Pancerz Żywego Splotu":{"slot":"Pancerz","atk":0,"def":7,"hp":55},
  "Korona Nawałnicy":{"slot":"Broń","atk":16,"def":2,"hp":20}
+}
+const GEAR_VISUALS := {
+ "Rozszczepienie Geody":{"kind":"weapon","cell":0},
+ "Pancerz Żywego Splotu":{"kind":"armor","cell":1},
+ "Korona Nawałnicy":{"kind":"weapon","cell":2}
 }
 const GEAR_RARITY := {
  "Ostrze Wędrowca":"Pospolity",
@@ -2544,6 +2550,38 @@ func _draw_race_awakening(center: Vector2, race_index: int, aura_time: float, au
     draw_circle(mote,2.2,accent)
  draw_circle(center,29.0,Color(primary.r,primary.g,primary.b,0.10*aura_pulse))
 
+func _boss_gear_visual_region(item_name: String) -> Rect2:
+ if not GEAR_VISUALS.has(item_name):
+  return Rect2(-1.0,-1.0,0.0,0.0)
+ return Rect2(int(GEAR_VISUALS[item_name]["cell"])*128,0,128,128)
+
+func _has_boss_weapon_visual() -> bool:
+ var item_name := str(equipment.get("Broń",""))
+ return GEAR_VISUALS.has(item_name) and str(GEAR_VISUALS[item_name]["kind"]) == "weapon"
+
+func _draw_equipped_weapon(center: Vector2, bob: float) -> void:
+ var item_name := str(equipment.get("Broń",""))
+ if not _has_boss_weapon_visual():
+  return
+ var region := _boss_gear_visual_region(item_name)
+ var facing := player_facing.normalized()
+ if facing.length_squared() <= 0.0001:
+  facing = Vector2.DOWN
+ var weapon_center := center+facing*25.0+Vector2(0,-5.0+bob)
+ var weapon_size := 76.0
+ draw_set_transform(weapon_center,facing.angle()+PI*0.5,Vector2.ONE*(weapon_size/128.0))
+ draw_texture_rect_region(BOSS_GEAR_ATLAS,Rect2(-64.0,-64.0,128.0,128.0),region,Color.WHITE,false)
+ draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
+
+func _draw_equipped_armor(center: Vector2, bob: float) -> void:
+ var item_name := str(equipment.get("Pancerz",""))
+ if not GEAR_VISUALS.has(item_name) or str(GEAR_VISUALS[item_name]["kind"]) != "armor":
+  return
+ var region := _boss_gear_visual_region(item_name)
+ draw_set_transform(center+Vector2(0,8.0+bob),0.0,Vector2.ONE)
+ draw_texture_rect_region(BOSS_GEAR_ATLAS,Rect2(-34.0,-26.0,68.0,52.0),region,Color.WHITE,false)
+ draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
+
 func _player_walk_frame(moving: bool, phase: float) -> int:
  if not moving:
   return 0
@@ -2583,7 +2621,10 @@ func _draw_player() -> void:
  var sprite_texture: Texture2D = SPRITE_ATLAS
  var sprite_region := Rect2(race_index*128,frame*128,128,128)
  var sprite_scale := Vector2(1.0+attack_pulse*0.035,1.0-attack_pulse*0.025)
- if attack_anim > 0.0 and player_facing.y < -0.25:
+ var boss_weapon_equipped := _has_boss_weapon_visual()
+ if player_facing.y < -0.25 and boss_weapon_equipped:
+  _draw_equipped_weapon(body_position,bob)
+ elif attack_anim > 0.0 and player_facing.y < -0.25:
   _draw_race_weapon(body_position,race_index,attack_anim,bob)
  if absf(player_facing.y) >= absf(player_facing.x) and player_facing.y < 0.0:
   sprite_texture = PLAYER_DIRECTION_ATLAS
@@ -2596,8 +2637,11 @@ func _draw_player() -> void:
  draw_set_transform(body_position,body_rotation,sprite_scale)
  draw_texture_rect_region(sprite_texture,Rect2(-44,-52+bob,88,88),sprite_region,hero_tint,false)
  draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
- if attack_anim > 0.0 and player_facing.y >= -0.25:
+ if player_facing.y >= -0.25 and boss_weapon_equipped:
+  _draw_equipped_weapon(body_position,bob)
+ elif attack_anim > 0.0 and player_facing.y >= -0.25:
   _draw_race_weapon(body_position,race_index,attack_anim,bob)
+ _draw_equipped_armor(body_position,bob)
  if transform_burst > 0.0:
   var burst_progress := 1.0-transform_burst
   var burst_accent := _awakening_accent_color(race_index)
