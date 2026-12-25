@@ -22,6 +22,15 @@ func _run() -> void:
  _check(game.GEAR_VISUALS["Rozszczepienie Geody"]["kind"] == "weapon", "Geode Split is rendered as a weapon")
  _check(game.GEAR_VISUALS["Pancerz Żywego Splotu"]["kind"] == "armor", "Living Weave is rendered as armor")
  _check(game.GEAR_VISUALS["Korona Nawałnicy"]["kind"] == "weapon", "Storm Crown is rendered as a weapon")
+ var geode_preview: TextureRect = game._create_gear_preview("Rozszczepienie Geody")
+ _check(geode_preview != null, "Geode Split has an inventory preview")
+ _check(geode_preview.texture is AtlasTexture, "inventory preview uses an atlas texture")
+ _check((geode_preview.texture as AtlasTexture).region == Rect2(0.0,0.0,128.0,128.0), "Geode Split preview selects the first atlas cell")
+ var armor_preview: TextureRect = game._create_gear_preview("Pancerz Żywego Splotu")
+ _check(armor_preview != null and (armor_preview.texture as AtlasTexture).region == Rect2(128.0,0.0,128.0,128.0), "Living Weave armor preview selects its atlas cell")
+ var storm_preview: TextureRect = game._create_gear_preview("Korona Nawałnicy")
+ _check(storm_preview != null and (storm_preview.texture as AtlasTexture).region == Rect2(256.0,0.0,128.0,128.0), "Storm Crown preview selects its atlas cell")
+ _check(game._create_gear_preview("Ostrze Wędrowca") == null, "starter gear keeps its existing inventory presentation")
  game.equipment["Broń"] = "Korona Nawałnicy"
  _check(game._has_boss_weapon_visual(), "equipped boss weapon activates character rendering")
  game.equipment["Broń"] = "Ostrze Wędrowca"

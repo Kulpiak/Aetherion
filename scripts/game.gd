@@ -1587,6 +1587,21 @@ func _show_panel(panel_name: String) -> void:
   _button(box,"WYTWÓRZ MIKSTURĘ",func(): _craft_item("Mikstura HP"),370,34)
  _button(box,"ZAMKNIJ",func(): panel.hide(),370,38)
 
+func _create_gear_preview(item_name: String) -> TextureRect:
+ if not GEAR_VISUALS.has(item_name):
+  return null
+ var atlas_texture := AtlasTexture.new()
+ atlas_texture.atlas = BOSS_GEAR_ATLAS
+ atlas_texture.region = _boss_gear_visual_region(item_name)
+ var preview := TextureRect.new()
+ preview.texture = atlas_texture
+ preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+ preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ preview.custom_minimum_size = Vector2(128.0,128.0)
+ preview.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+ preview.tooltip_text = item_name
+ return preview
+
 func _show_item_detail(item_name: String) -> void:
  _clear_panel()
  var box := VBoxContainer.new()
@@ -1597,6 +1612,9 @@ func _show_item_detail(item_name: String) -> void:
  title.add_theme_font_size_override("font_size", 20)
  title.add_theme_color_override("font_color", Color("#f1d99f"))
  box.add_child(title)
+ var preview := _create_gear_preview(item_name)
+ if preview != null:
+  box.add_child(preview)
  var description := Label.new()
  description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  if GEAR_STATS.has(item_name):
