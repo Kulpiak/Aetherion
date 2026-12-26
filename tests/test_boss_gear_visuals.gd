@@ -30,6 +30,13 @@ func _run() -> void:
  _check(armor_preview != null and (armor_preview.texture as AtlasTexture).region == Rect2(128.0,0.0,128.0,128.0), "Living Weave armor preview selects its atlas cell")
  var storm_preview: TextureRect = game._create_gear_preview("Korona Nawałnicy")
  _check(storm_preview != null and (storm_preview.texture as AtlasTexture).region == Rect2(256.0,0.0,128.0,128.0), "Storm Crown preview selects its atlas cell")
+ var geode_frame: PanelContainer = game._create_gear_preview_frame("Rozszczepienie Geody")
+ var geode_frame_style := geode_frame.get_theme_stylebox("panel") as StyleBoxFlat
+ _check(geode_frame_style.border_color.is_equal_approx(game._gear_rarity_color("Rozszczepienie Geody")), "epic preview frame uses the epic rarity color")
+ var storm_frame: PanelContainer = game._create_gear_preview_frame("Korona Nawałnicy")
+ var storm_frame_style := storm_frame.get_theme_stylebox("panel") as StyleBoxFlat
+ _check(storm_frame_style.border_color.is_equal_approx(game._gear_rarity_color("Korona Nawałnicy")), "legendary preview frame uses the legendary rarity color")
+ _check(game._create_gear_preview_frame("Ostrze Wędrowca") == null, "starter gear has no boss rarity frame")
  _check(game._create_gear_preview("Ostrze Wędrowca") == null, "starter gear keeps its existing inventory presentation")
  game.equipment["Broń"] = "Korona Nawałnicy"
  _check(game._has_boss_weapon_visual(), "equipped boss weapon activates character rendering")
