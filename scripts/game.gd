@@ -1602,6 +1602,27 @@ func _create_gear_preview(item_name: String) -> TextureRect:
  preview.tooltip_text = item_name
  return preview
 
+func _create_gear_preview_frame(item_name: String) -> PanelContainer:
+ var preview := _create_gear_preview(item_name)
+ if preview == null:
+  return null
+ var frame := PanelContainer.new()
+ frame.name = "GearRarityFrame"
+ frame.custom_minimum_size = Vector2(148.0,148.0)
+ frame.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+ var style := StyleBoxFlat.new()
+ style.bg_color = Color("#101d2b")
+ style.border_color = _gear_rarity_color(item_name)
+ style.set_border_width_all(2)
+ style.set_corner_radius_all(12)
+ style.content_margin_left = 8.0
+ style.content_margin_top = 8.0
+ style.content_margin_right = 8.0
+ style.content_margin_bottom = 8.0
+ frame.add_theme_stylebox_override("panel",style)
+ frame.add_child(preview)
+ return frame
+
 func _show_item_detail(item_name: String) -> void:
  _clear_panel()
  var box := VBoxContainer.new()
@@ -1612,9 +1633,9 @@ func _show_item_detail(item_name: String) -> void:
  title.add_theme_font_size_override("font_size", 20)
  title.add_theme_color_override("font_color", Color("#f1d99f"))
  box.add_child(title)
- var preview := _create_gear_preview(item_name)
- if preview != null:
-  box.add_child(preview)
+ var preview_frame := _create_gear_preview_frame(item_name)
+ if preview_frame != null:
+  box.add_child(preview_frame)
  var description := Label.new()
  description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  if GEAR_STATS.has(item_name):
