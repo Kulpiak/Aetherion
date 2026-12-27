@@ -38,6 +38,14 @@ func _run() -> void:
  _check(storm_frame_style.border_color.is_equal_approx(game._gear_rarity_color("Korona Nawałnicy")), "legendary preview frame uses the legendary rarity color")
  _check(game._create_gear_preview_frame("Ostrze Wędrowca") == null, "starter gear has no boss rarity frame")
  _check(game._create_gear_preview("Ostrze Wędrowca") == null, "starter gear keeps its existing inventory presentation")
+ var epic_label: Label = game._create_gear_rarity_label("Rozszczepienie Geody")
+ _check(epic_label != null, "epic gear has a dedicated rarity label")
+ _check(epic_label.text == "EPICKI  ·  BROŃ", "epic rarity label identifies rarity and slot")
+ _check(epic_label.get_theme_color("font_color").is_equal_approx(game._gear_rarity_color("Rozszczepienie Geody")), "epic rarity label uses the shared rarity color")
+ var legendary_label: Label = game._create_gear_rarity_label("Korona Nawałnicy")
+ _check(legendary_label.text == "LEGENDARNY  ·  BROŃ", "legendary rarity label identifies rarity and slot")
+ _check(legendary_label.get_theme_color("font_color").is_equal_approx(game._gear_rarity_color("Korona Nawałnicy")), "legendary rarity label uses the shared rarity color")
+ _check(game._create_gear_rarity_label("Mikstura HP") == null, "consumables do not receive equipment rarity labels")
  game.equipment["Broń"] = "Korona Nawałnicy"
  _check(game._has_boss_weapon_visual(), "equipped boss weapon activates character rendering")
  game.equipment["Broń"] = "Ostrze Wędrowca"
