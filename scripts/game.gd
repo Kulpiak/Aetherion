@@ -1623,6 +1623,21 @@ func _create_gear_preview_frame(item_name: String) -> PanelContainer:
  frame.add_child(preview)
  return frame
 
+func _create_gear_rarity_label(item_name: String) -> Label:
+ if not GEAR_STATS.has(item_name):
+  return null
+ var rarity_label := Label.new()
+ rarity_label.name = "GearRarityLabel"
+ rarity_label.text = "%s  ·  %s" % [_gear_rarity_for(item_name).to_upper(),str(GEAR_STATS[item_name]["slot"]).to_upper()]
+ rarity_label.add_theme_font_size_override("font_size",14)
+ rarity_label.add_theme_color_override("font_color",_gear_rarity_color(item_name))
+ rarity_label.add_theme_color_override("font_shadow_color",Color(0.02,0.04,0.07,0.9))
+ rarity_label.add_theme_constant_override("shadow_offset_x",1)
+ rarity_label.add_theme_constant_override("shadow_offset_y",1)
+ rarity_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+ rarity_label.tooltip_text = "Rzadkość przedmiotu: %s" % _gear_rarity_for(item_name)
+ return rarity_label
+
 func _show_item_detail(item_name: String) -> void:
  _clear_panel()
  var box := VBoxContainer.new()
@@ -1633,6 +1648,9 @@ func _show_item_detail(item_name: String) -> void:
  title.add_theme_font_size_override("font_size", 20)
  title.add_theme_color_override("font_color", Color("#f1d99f"))
  box.add_child(title)
+ var rarity_label := _create_gear_rarity_label(item_name)
+ if rarity_label != null:
+  box.add_child(rarity_label)
  var preview_frame := _create_gear_preview_frame(item_name)
  if preview_frame != null:
   box.add_child(preview_frame)
