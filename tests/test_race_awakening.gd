@@ -22,6 +22,7 @@ func _run_tests() -> void:
  _check(RACE_CREST_TEXTURE != null, "the five-race crest atlas loads")
  _check(RACE_CREST_TEXTURE.get_width() == 640, "the crest atlas contains five 128-pixel columns")
  _check(RACE_CREST_TEXTURE.get_height() == 128, "the crest atlas has the expected single-row layout")
+ _check(game.has_method("_draw_race_insignia"), "player renderer exposes the race-specific armor insignia pass")
 
  var previous_primary := Color.TRANSPARENT
  var previous_accent := Color.TRANSPARENT
