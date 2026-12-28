@@ -2555,6 +2555,13 @@ func _draw_race_crest(center: Vector2, race_index: int, size: float, rotation: f
  draw_texture_rect_region(RACE_CREST_ATLAS,Rect2(-64.0,-64.0,128.0,128.0),_race_crest_region(race_index),tint,false)
  draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
 
+func _draw_race_insignia(center: Vector2, race_index: int) -> void:
+ var safe_index := clampi(race_index,0,4)
+ var primary := _awakening_primary_color(safe_index)
+ var accent := _awakening_accent_color(safe_index)
+ _draw_race_crest(center,safe_index,24.0,0.0,Color(primary.r,primary.g,primary.b,0.92))
+ draw_arc(center,10.5,0.0,TAU,24,Color(accent.r,accent.g,accent.b,0.88),1.4,true)
+
 func _draw_race_awakening(center: Vector2, race_index: int, aura_time: float, aura_pulse: float) -> void:
  var primary := _awakening_primary_color(race_index)
  var accent := _awakening_accent_color(race_index)
@@ -2699,6 +2706,7 @@ func _draw_player() -> void:
  elif attack_anim > 0.0 and player_facing.y >= -0.25:
   _draw_race_weapon(body_position,race_index,attack_anim,bob)
  _draw_equipped_armor(body_position,bob)
+ _draw_race_insignia(body_position + Vector2(0, 10.0 + bob), race_index)
  if transform_burst > 0.0:
   var burst_progress := 1.0-transform_burst
   var burst_accent := _awakening_accent_color(race_index)
