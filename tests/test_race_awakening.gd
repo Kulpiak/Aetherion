@@ -23,6 +23,13 @@ func _run_tests() -> void:
  _check(RACE_CREST_TEXTURE.get_width() == 640, "the crest atlas contains five 128-pixel columns")
  _check(RACE_CREST_TEXTURE.get_height() == 128, "the crest atlas has the expected single-row layout")
  _check(game.has_method("_draw_race_insignia"), "player renderer exposes the race-specific armor insignia pass")
+ _check(game._race_insignia_visible(Vector2.DOWN), "race insignia is visible from the front")
+ _check(game._race_insignia_visible(Vector2.LEFT), "race insignia remains visible from the left")
+ _check(game._race_insignia_visible(Vector2.RIGHT), "race insignia remains visible from the right")
+ _check(not game._race_insignia_visible(Vector2.UP), "race insignia is hidden when the player faces away")
+ _check(game._race_insignia_offset(Vector2.LEFT).x < 0.0, "left-facing insignia shifts to the left chest")
+ _check(game._race_insignia_offset(Vector2.RIGHT).x > 0.0, "right-facing insignia shifts to the right chest")
+ _check(is_equal_approx(game._race_insignia_offset(Vector2.DOWN).x,0.0), "front-facing insignia stays centered")
 
  var previous_primary := Color.TRANSPARENT
  var previous_accent := Color.TRANSPARENT
