@@ -32,6 +32,9 @@ func _run_tests() -> void:
  _check(is_equal_approx(game._race_insignia_offset(Vector2.DOWN).x,0.0), "front-facing insignia stays centered")
  _check(game._race_insignia_visible(Vector2(1.0,0.2)), "front-side diagonal keeps the insignia visible")
  _check(not game._race_insignia_visible(Vector2(1.0,-1.0)), "rear-side diagonal hides the insignia")
+ _check(game._race_insignia_visible(Vector2(10.0,2.0)), "front-side diagonal visibility is independent of input magnitude")
+ _check(not game._race_insignia_visible(Vector2(10.0,-10.0)), "rear-side diagonal visibility is independent of input magnitude")
+ _check(game._race_insignia_visible(Vector2.ZERO), "neutral facing keeps the insignia visible")
  _check(game._race_insignia_offset(Vector2(-1.0,0.2)).x < 0.0, "front-left diagonal keeps the insignia on the left chest")
  _check(game._race_insignia_offset(Vector2(1.0,0.2)).x > 0.0, "front-right diagonal keeps the insignia on the right chest")
 
