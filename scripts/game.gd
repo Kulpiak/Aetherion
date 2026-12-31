@@ -2556,7 +2556,9 @@ func _draw_race_crest(center: Vector2, race_index: int, size: float, rotation: f
  draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
 
 func _race_insignia_visible(facing: Vector2) -> bool:
- return facing.y >= -0.25
+ if facing.length_squared() <= 0.0001:
+  return true
+ return facing.normalized().y >= -0.25
 
 func _race_insignia_offset(facing: Vector2) -> Vector2:
  if absf(facing.x) > absf(facing.y):
