@@ -2561,9 +2561,11 @@ func _race_insignia_visible(facing: Vector2) -> bool:
  return facing.normalized().y >= -0.25
 
 func _race_insignia_offset(facing: Vector2) -> Vector2:
- if absf(facing.x) > absf(facing.y):
-  return Vector2(signf(facing.x)*13.0,7.0)
- return Vector2(0.0,10.0)
+ if facing.length_squared() <= 0.0001:
+  return Vector2(0.0,10.0)
+ var direction := facing.normalized()
+ var side_weight := clampf((absf(direction.x)-absf(direction.y)+0.25)/0.5,0.0,1.0)
+ return Vector2(signf(direction.x)*13.0*side_weight,lerpf(10.0,7.0,side_weight))
 
 func _draw_race_insignia(center: Vector2, race_index: int, facing: Vector2 = Vector2.DOWN) -> void:
  if not _race_insignia_visible(facing):
