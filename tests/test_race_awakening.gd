@@ -37,6 +37,9 @@ func _run_tests() -> void:
  _check(game._race_insignia_visible(Vector2.ZERO), "neutral facing keeps the insignia visible")
  _check(game._race_insignia_offset(Vector2(-1.0,0.2)).x < 0.0, "front-left diagonal keeps the insignia on the left chest")
  _check(game._race_insignia_offset(Vector2(1.0,0.2)).x > 0.0, "front-right diagonal keeps the insignia on the right chest")
+ _check(game._race_insignia_offset(Vector2(1.0,1.0)).x > 0.0 and game._race_insignia_offset(Vector2(1.0,1.0)).x < 13.0, "diagonal facing blends smoothly toward the side chest position")
+ _check(game._race_insignia_offset(Vector2(10.0,10.0)).is_equal_approx(game._race_insignia_offset(Vector2(1.0,1.0))), "diagonal insignia placement is independent of facing magnitude")
+ _check(game._race_insignia_offset(Vector2.ZERO).is_equal_approx(Vector2(0.0,10.0)), "neutral facing keeps the insignia centered")
 
  var previous_primary := Color.TRANSPARENT
  var previous_accent := Color.TRANSPARENT
