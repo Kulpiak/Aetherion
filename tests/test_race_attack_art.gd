@@ -44,6 +44,14 @@ func _run_tests() -> void:
 
  _check(game._race_attack_region(-1).position.is_equal_approx(Vector2.ZERO), "negative race indices safely clamp to Terranie")
  _check(game._race_attack_region(99).position.is_equal_approx(Vector2(512,0)), "large race indices safely clamp to Noctari")
+ var telegraph := game._enemy_attack_telegraph_points(Vector2(20.0,30.0),Vector2.RIGHT,58.0,0.82,14)
+ _check(telegraph.size() == 17, "enemy attack telegraph builds a closed sector with the requested segments")
+ _check(telegraph[0].is_equal_approx(Vector2(20.0,30.0)) and telegraph[telegraph.size()-1].is_equal_approx(Vector2(20.0,30.0)), "enemy attack telegraph closes at its origin")
+ _check(is_equal_approx(telegraph[1].distance_to(Vector2(20.0,30.0)),58.0), "enemy attack telegraph keeps a consistent threat radius")
+ var up_telegraph := game._enemy_attack_telegraph_points(Vector2.ZERO,Vector2.UP,58.0,0.82,14)
+ _check(up_telegraph[1].x < 0.0 and up_telegraph[1].y < 0.0, "enemy attack telegraph rotates with upward facing")
+ var neutral_telegraph := game._enemy_attack_telegraph_points(Vector2.ZERO,Vector2.ZERO,58.0,0.82,14)
+ _check(neutral_telegraph[1].x > 0.0 and neutral_telegraph[1].y > 0.0, "zero facing safely defaults to a downward threat direction")
 
  game.queue_free()
  await process_frame
