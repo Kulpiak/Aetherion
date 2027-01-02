@@ -2262,6 +2262,19 @@ func _draw_loot(drop: Dictionary) -> void:
  draw_circle(p+Vector2(-2,-5),2.0,Color("#f3fff2"))
  draw_string(ThemeDB.fallback_font,p+Vector2(-28,-15),"ETER" if shard else "SKÓRA",HORIZONTAL_ALIGNMENT_LEFT,-1,9,Color("#baf5f2") if shard else Color("#d9efad"))
 
+func _enemy_attack_telegraph_points(center: Vector2, facing: Vector2, radius: float, half_angle: float, segments: int = 14) -> PackedVector2Array:
+ var safe_radius := maxf(0.0,radius)
+ var safe_half_angle := clampf(absf(half_angle),0.0,PI)
+ var safe_segments := maxi(2,segments)
+ var direction := facing.normalized() if facing.length_squared() > 0.0001 else Vector2.DOWN
+ var points := PackedVector2Array([center])
+ var start_angle := direction.angle()-safe_half_angle
+ for point_index in range(safe_segments+1):
+  var angle := start_angle+(safe_half_angle*2.0)*float(point_index)/float(safe_segments)
+  points.append(center+Vector2.RIGHT.rotated(angle)*safe_radius)
+ points.append(center)
+ return points
+
 func _draw_enemy(enemy: Dictionary) -> void:
  var p: Vector2 = enemy["pos"]
  var kind := int(enemy["type"])
@@ -2304,9 +2317,10 @@ func _draw_enemy(enemy: Dictionary) -> void:
     draw_circle(p,112.0,Color(warning_circle.r,warning_circle.g,warning_circle.b,0.035+warning_progress*0.045))
     draw_arc(p,112.0,0.0,TAU,56,Color(warning_circle.r,warning_circle.g,warning_circle.b,warning_alpha),4.5,true)
   else:
-   var warning_angle := enemy_facing.angle()
-   draw_arc(p,43.0,warning_angle-0.82,warning_angle+0.82,24,Color(1.0,0.32,0.2,warning_alpha),4.0,true)
-   draw_line(p,p+enemy_facing*48.0,Color(1.0,0.4,0.25,warning_alpha),3.0,true)
+   var telegraph_points := _enemy_attack_telegraph_points(p,enemy_facing,58.0,0.82,14)
+   draw_colored_polygon(telegraph_points,Color(1.0,0.24,0.16,0.055+warning_progress*0.075))
+   draw_polyline(telegraph_points,Color(1.0,0.42,0.28,warning_alpha),3.2,true)
+   draw_line(p,p+enemy_facing.normalized()*54.0,Color(1.0,0.66,0.42,warning_alpha),2.4,true)
  if is_frost_boss and windup_left > 0.0:
   var storm_center: Vector2 = enemy.get("windup_target",player_pos)
   var storm_radius := float(enemy.get("storm_radius",FROST_STORM_RADIUS))
